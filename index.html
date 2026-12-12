@@ -4,27 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eduardo Mendoza — AI Growth Architect & Creative Director</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23050506'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe8' font-family='sans-serif' font-weight='800' font-size='26'%3EEM%3C/text%3E%3Ccircle cx='51' cy='42' r='4' fill='%23e27245'/%3E%3C/svg%3E" />
-  <meta name="description" content="Portafolio scrollytelling de Eduardo Mendoza. Creative Operations & AI Growth Lead — Ingeniería de Ventas, Psicología del Consumidor y Generative Media." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23050506'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4efe8' font-family='sans-serif' font-weight='800' font-size='26'%3EEM%3C/text%3E%3Ccircle cx='51' cy='42' r='4' fill='%23ef8354'/%3E%3C/svg%3E" />
+  <meta name="description" content="Experiencia interactiva y portafolio de Eduardo Mendoza — AI Growth Architect & Creative Operations Lead." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Three.js, GSAP + ScrollTrigger, Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
   <style>
     :root {
       --bg: #050506;
-      --bg-2: #0b0b0e;
-      --bg-3: #121217;
+      --bg-elev: #0b0b0e;
+      --bg-card: #111116;
       --copper: #d86b3f;
-      --copper-bright: #ef8354;
-      --copper-soft: rgba(216, 107, 63, 0.14);
+      --copper-bright: #f28c5c;
+      --copper-dim: rgba(216, 107, 63, 0.14);
       --ivory: #f4efe8;
       --muted: #9e978e;
-      --dim: #5e5953;
-      --ink-dark: #090807;
-      --line: rgba(244, 239, 232, 0.09);
-      --line-strong: rgba(244, 239, 232, 0.2);
+      --dim: #5c5750;
+      --ink-dark: #070606;
+      --line: rgba(244, 239, 232, 0.1);
+      --line-strong: rgba(244, 239, 232, 0.22);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --font-display: 'Syne', sans-serif;
       --font-serif: 'Instrument Serif', serif;
@@ -39,7 +45,6 @@
       color: var(--ivory);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
-      scroll-behavior: smooth;
       overflow-x: clip;
     }
 
@@ -55,108 +60,178 @@
     button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--copper-bright); outline-offset: 3px; border-radius: 6px; }
 
-    /* Film grain */
-    .grain {
-      position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* =========================================
+       CINEMA PRELOADER CURTAIN
+       ========================================= */
+    .preloader {
+      position: fixed; inset: 0; z-index: 200;
+      background: #040405;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 28px 32px;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 780ms cubic-bezier(0.77, 0, 0.175, 1), visibility 780ms;
     }
-
-    /* Progress bar */
-    .progress-bar {
-      position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 100;
-      transform-origin: left center; transform: scaleX(0);
-      background: linear-gradient(90deg, var(--copper), var(--ivory));
-      will-change: transform;
+    .preloader.done {
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .pre-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .pre-center {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+      border-bottom: 1px solid var(--line); padding-bottom: 18px;
+    }
+    .pre-name {
+      font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.04em;
+    }
+    .pre-count {
+      font-family: var(--font-mono); font-size: clamp(2.5rem, 8vw, 6.5rem);
+      font-weight: 600; color: var(--copper-bright); line-height: 0.9;
+      font-variant-numeric: tabular-nums;
+    }
+    .pre-bar-track {
+      width: 100%; height: 2px; background: rgba(244, 239, 232, 0.08); overflow: hidden;
+    }
+    .pre-bar-fill {
+      width: 100%; height: 100%; background: var(--copper-bright);
+      transform-origin: left; transform: scaleX(0);
     }
 
     /* =========================================
-       HEADER HUD
+       CONTEXTUAL MAGNETIC CURSOR (DESKTOP)
+       ========================================= */
+    .cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 150;
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid rgba(244, 239, 232, 0.35);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: none; align-items: center; justify-content: center;
+      transition: width 240ms var(--ease-out), height 240ms var(--ease-out), background-color 220ms ease, border-color 220ms ease;
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dark);
+      white-space: nowrap;
+    }
+    .cursor-ring.labeled {
+      width: auto; min-width: 92px; height: 34px; padding: 0 14px;
+      background: var(--copper-bright); border-color: var(--copper-bright);
+    }
+    @media (hover: hover) and (pointer: fine) and (min-width: 960px) {
+      .cursor-ring { display: flex; }
+    }
+    @media (hover: none), (pointer: coarse), (max-width: 959px) {
+      .cursor-ring { display: none !important; }
+    }
+
+    /* Subtle grain & top progress */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .scroll-line {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 110;
+      transform-origin: left; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--copper), var(--ivory));
+    }
+
+    /* Fixed 3D WebGL Background Stage */
+    #webgl-stage {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    /* =========================================
+       FLOATING HUD NAVIGATION
        ========================================= */
     .hud {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 85;
       padding: 16px 24px;
-      border-bottom: 1px solid transparent;
       transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), padding 260ms var(--ease-out);
+      border-bottom: 1px solid transparent;
     }
     .hud.scrolled {
-      background: rgba(5, 5, 6, 0.8);
+      background: rgba(5, 5, 6, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom-color: var(--line);
       padding: 11px 24px;
     }
     .hud-inner {
-      max-width: 1280px; margin: 0 auto;
+      max-width: 1320px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--font-display); font-weight: 800; font-size: 0.96rem;
+      font-family: var(--font-display); font-weight: 800; font-size: 0.95rem;
       letter-spacing: -0.03em; white-space: nowrap;
     }
-    .brand-badge {
+    .brand-circle {
       width: 34px; height: 34px; border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: rgba(244, 239, 232, 0.04);
+      border: 1px solid var(--line-strong); background: rgba(244, 239, 232, 0.05);
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.8rem; flex-shrink: 0;
     }
-    .brand-badge span { color: var(--copper-bright); }
-    .brand-label { display: none; }
-    @media (min-width: 520px) { .brand-label { display: inline; } }
+    .brand-circle span { color: var(--copper-bright); }
+    .brand-txt { display: none; }
+    @media (min-width: 520px) { .brand-txt { display: inline; } }
 
     .hud-nav { display: none; align-items: center; gap: 28px; }
-    @media (min-width: 860px) { .hud-nav { display: flex; } }
+    @media (min-width: 880px) { .hud-nav { display: flex; } }
     .hud-link {
-      font-size: 0.84rem; font-weight: 500; color: var(--muted);
+      font-size: 0.82rem; font-weight: 500; color: var(--muted);
       transition: color 180ms ease; white-space: nowrap;
     }
     @media (hover: hover) and (pointer: fine) {
       .hud-link:hover { color: var(--ivory); }
     }
 
-    .hud-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .hud-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .btn-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 999px;
       background: var(--ivory); color: var(--ink-dark);
-      font-size: 0.83rem; font-weight: 600; white-space: nowrap;
+      font-size: 0.82rem; font-weight: 600; white-space: nowrap;
       transition: transform 160ms var(--ease-out), background-color 200ms ease;
     }
-    .btn-pill:active { transform: scale(0.97); }
+    .btn-pill:active { transform: scale(0.96); }
     @media (hover: hover) and (pointer: fine) {
       .btn-pill:hover { background: var(--copper-bright); }
     }
 
-    .btn-outline {
+    .btn-ghost {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 999px;
-      border: 1px solid var(--line-strong); background: rgba(244, 239, 232, 0.03);
-      color: var(--ivory); font-size: 0.83rem; font-weight: 500; white-space: nowrap;
+      border: 1px solid var(--line-strong); background: rgba(244, 239, 232, 0.04);
+      color: var(--ivory); font-size: 0.82rem; font-weight: 500; white-space: nowrap;
       transition: transform 160ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
     }
-    .btn-outline:active { transform: scale(0.97); }
+    .btn-ghost:active { transform: scale(0.96); }
     @media (hover: hover) and (pointer: fine) {
-      .btn-outline:hover { border-color: var(--copper-bright); background: var(--copper-soft); }
+      .btn-ghost:hover { border-color: var(--copper-bright); background: var(--copper-dim); }
     }
 
-    .menu-btn {
+    .burger {
       display: inline-flex; width: 40px; height: 40px; border-radius: 999px;
       border: 1px solid var(--line-strong); align-items: center; justify-content: center;
     }
-    @media (min-width: 860px) { .menu-btn { display: none; } }
+    @media (min-width: 880px) { .burger { display: none; } }
 
     .drawer {
-      position: fixed; inset: 0; z-index: 95;
-      background: rgba(5, 5, 6, 0.97); backdrop-filter: blur(20px);
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(5, 5, 6, 0.97); backdrop-filter: blur(22px);
       display: flex; flex-direction: column; justify-content: center;
       padding: 32px; gap: 20px;
       opacity: 0; pointer-events: none; transform: translateY(-10px);
       transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
     }
     .drawer.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    .drawer-close {
+    .drawer-x {
       position: absolute; top: 18px; right: 24px; width: 42px; height: 42px;
       border-radius: 999px; border: 1px solid var(--line-strong);
       display: flex; align-items: center; justify-content: center;
@@ -164,391 +239,515 @@
     .drawer a { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; }
 
     /* =========================================
-       ACT I: KINETIC LIGHTFIELD HERO
+       MAIN CONTENT WRAPPER (OVER WEBGL)
        ========================================= */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      padding: 96px 24px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-
-    #lightfield {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative; z-index: 2;
-      max-width: 1280px; width: 100%; margin: auto;
-      display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center;
-    }
-    @media (min-width: 980px) {
-      .hero-inner { grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
-    }
+    main, footer { position: relative; z-index: 2; }
+    .container { max-width: 1320px; margin: 0 auto; }
 
     .kicker {
       display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--copper-bright); margin-bottom: 18px;
+      text-transform: uppercase; color: var(--copper-bright); margin-bottom: 16px;
     }
     .kicker::before { content: ''; width: 22px; height: 1px; background: var(--copper-bright); }
 
-    .hero-h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 6.2vw, 5.4rem);
-      font-weight: 800; line-height: 0.94; letter-spacing: -0.045em;
-      margin-bottom: 22px;
-    }
-    .hero-h1 .serif {
-      font-family: var(--font-serif); font-style: italic; font-weight: 400;
-      color: var(--copper-bright); letter-spacing: -0.01em;
-    }
-
-    .hero-copy {
-      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
-      color: var(--muted); max-width: 540px; margin-bottom: 28px; line-height: 1.65;
-    }
-    .hero-copy strong { color: var(--ivory); font-weight: 600; }
-
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    /* Hero Visual Frame */
-    .hero-plate {
+    /* =========================================
+       ACT I: MONUMENTAL 3D WEBGL HERO
+       ========================================= */
+    .hero {
+      min-height: 100svh;
+      padding: 100px 24px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
       position: relative;
-      border-radius: 28px; overflow: hidden;
-      min-height: 360px;
-      border: 1px solid var(--line-strong);
-      background: #0d0c0c;
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.7);
-      display: flex; align-items: flex-end; justify-content: center;
+      border-bottom: 1px solid var(--line);
     }
-    @media (min-width: 980px) {
-      .hero-plate { min-height: 470px; max-height: 510px; }
-    }
-    .hero-plate-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.55; filter: saturate(1.1) contrast(1.05);
-      transition: transform 600ms var(--ease-out);
-    }
-    .hero-plate::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(5,5,6,0.12) 0%, rgba(5,5,6,0.35) 55%, rgba(5,5,6,0.92) 100%);
-      z-index: 1;
-    }
-    .hero-portrait {
-      position: relative; z-index: 2;
-      width: 100%; max-width: 420px; height: 100%;
-      object-fit: contain; object-position: bottom center;
-      filter: drop-shadow(0 -12px 30px rgba(0,0,0,0.6));
-    }
-    .hero-plate-hud {
-      position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 3;
-      padding: 12px 16px; border-radius: 16px;
-      background: rgba(5, 5, 6, 0.78); backdrop-filter: blur(14px);
-      border: 1px solid var(--line-strong);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-family: var(--font-mono); font-size: 0.68rem; white-space: nowrap;
-    }
-    .live-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--ivory); }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px rgba(74,222,128,0.7); }
 
-    /* Telemetry Strip */
-    .telemetry {
-      position: relative; z-index: 2;
-      max-width: 1280px; width: 100%; margin: 28px auto 0;
-      padding-top: 22px; border-top: 1px solid var(--line);
+    .hero-top-meta {
+      max-width: 1320px; width: 100%; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: rgba(5, 5, 6, 0.55);
+      backdrop-filter: blur(10px); color: var(--ivory);
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.8); }
+
+    .hero-center {
+      max-width: 1320px; width: 100%; margin: auto;
+      padding: 24px 0;
+      display: grid; grid-template-columns: 1fr; gap: 28px; align-items: end;
+    }
+    @media (min-width: 960px) {
+      .hero-center { grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr); gap: 48px; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 8.2vw, 8.2rem);
+      font-weight: 800; line-height: 0.9; letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+    .line-mask { display: block; overflow: hidden; }
+    .line-inner { display: block; will-change: transform; }
+    .hero-title .serif-sub {
+      display: block; margin-top: 12px;
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      text-transform: none; letter-spacing: -0.01em;
+      font-size: clamp(1.38rem, 4vw, 3.8rem);
+      line-height: 1.08; color: var(--copper-bright);
+    }
+
+    .hero-right-col {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+      width: 100%; max-width: 400px;
+    }
+    @media (min-width: 960px) {
+      .hero-right-col { align-items: flex-end; text-align: right; justify-self: end; }
+    }
+    .hero-desc {
+      font-size: 0.96rem; color: var(--muted); line-height: 1.6;
+    }
+    .hero-desc strong { color: var(--ivory); font-weight: 600; }
+
+    /* Orbital Magnetic Showreel Button */
+    .orbital-btn {
+      position: relative; width: 132px; height: 132px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 140, 92, 0.45);
+      background: rgba(5, 5, 6, 0.55); backdrop-filter: blur(12px);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 220ms var(--ease-out), border-color 220ms ease, background-color 220ms ease;
+    }
+    .orbital-btn:active { transform: scale(0.95); }
+    @media (hover: hover) and (pointer: fine) {
+      .orbital-btn:hover {
+        border-color: var(--copper-bright);
+        background: rgba(216, 107, 63, 0.2);
+      }
+    }
+    .orbital-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      animation: spinSlow 16s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .orbital-play {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--copper-bright); color: var(--ink-dark);
+      display: flex; align-items: center; justify-content: center;
+      padding-left: 3px;
+    }
+
+    .hero-telemetry {
+      max-width: 1320px; width: 100%; margin: 0 auto;
+      padding-top: 20px; border-top: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     }
-    @media (min-width: 768px) { .telemetry { grid-template-columns: repeat(4, 1fr); } }
-    .tel-val {
-      font-family: var(--font-mono); font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-      font-weight: 600; color: var(--ivory); font-variant-numeric: tabular-nums;
-      display: block;
-    }
-    .tel-lbl { font-size: 0.78rem; color: var(--muted); }
-
-    /* =========================================
-       ACT II: SCROLL-SCRUBBED KINETIC MANIFESTO
-       ========================================= */
-    .manifesto-sec {
-      padding: 120px 24px;
-      background: var(--bg-2);
-      border-bottom: 1px solid var(--line);
-    }
-    .container { max-width: 1280px; margin: 0 auto; }
-    .manifesto-text {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4.1vw, 3.6rem);
-      font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
-      max-width: 1080px;
-    }
-    .m-word {
-      display: inline-block;
-      color: rgba(244, 239, 232, 0.18);
-      transition: color 180ms ease;
-      margin-right: 0.22em;
-    }
-    .m-word.lit { color: var(--ivory); }
-    .m-word.accent.lit {
-      font-family: var(--font-serif); font-style: italic; font-weight: 400;
-      color: var(--copper-bright);
-    }
-
-    /* =========================================
-       ACT III: INTERACTIVE AI PIPELINE SIMULATOR
-       ========================================= */
-    .sim-sec {
-      padding: 112px 24px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-    .sec-head {
-      display: flex; flex-direction: column; gap: 18px;
-      margin-bottom: 52px; max-width: 760px;
-    }
-    .sec-h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.95rem, 4vw, 3.4rem);
-      font-weight: 800; line-height: 1.04; letter-spacing: -0.035em;
-    }
-    .sec-h2 .serif {
-      font-family: var(--font-serif); font-style: italic; font-weight: 400;
-      color: var(--copper-bright);
-    }
-    .sec-sub { font-size: 1rem; color: var(--muted); line-height: 1.65; }
-
-    .sim-shell {
-      border-radius: 28px;
-      border: 1px solid var(--line-strong);
-      background: linear-gradient(160deg, #111116 0%, #08080b 100%);
-      padding: 28px;
-      display: grid; grid-template-columns: 1fr; gap: 28px;
-    }
-    @media (min-width: 960px) {
-      .sim-shell { padding: 40px; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: center; }
-    }
-
-    .sim-toggle-group {
-      display: inline-flex; padding: 5px; border-radius: 999px;
-      background: rgba(244, 239, 232, 0.05); border: 1px solid var(--line);
-      margin-bottom: 24px;
-    }
-    .sim-tab {
-      padding: 10px 18px; border-radius: 999px;
-      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.05em;
-      text-transform: uppercase; color: var(--muted);
-      transition: background-color 220ms var(--ease-out), color 220ms ease;
-    }
-    .sim-tab.active { background: var(--copper); color: var(--ink-dark); font-weight: 600; }
-
-    .sim-metrics {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
-    }
-    .sim-card {
-      padding: 20px; border-radius: 18px;
-      border: 1px solid var(--line); background: rgba(244, 239, 232, 0.025);
-    }
-    .sim-card-val {
-      font-family: var(--font-mono); font-size: clamp(1.35rem, 2.4vw, 2rem);
-      font-weight: 600; color: var(--ivory); display: block; margin-bottom: 4px;
+    @media (min-width: 768px) { .hero-telemetry { grid-template-columns: repeat(4, 1fr); } }
+    .tel-v {
+      font-family: var(--font-mono); font-size: clamp(1.15rem, 2vw, 1.6rem);
+      font-weight: 600; color: var(--ivory); display: block;
       font-variant-numeric: tabular-nums;
     }
-    .sim-card.accent .sim-card-val { color: var(--copper-bright); }
-    .sim-card-lbl { font-size: 0.78rem; color: var(--muted); }
-
-    .sim-stack {
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .sim-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 15px 18px; border-radius: 14px;
-      border: 1px solid var(--line); background: rgba(244, 239, 232, 0.02);
-      font-family: var(--font-mono); font-size: 0.76rem;
-    }
-    .sim-row.lit { border-color: rgba(216, 107, 63, 0.6); background: var(--copper-soft); }
-    .sim-row span:last-child { color: var(--copper-bright); flex-shrink: 0; white-space: nowrap; }
-    @media (max-width: 480px) {
-      .sim-row { flex-direction: column; align-items: flex-start; gap: 6px; }
-    }
+    .tel-l { font-size: 0.76rem; color: var(--muted); }
 
     /* =========================================
-       ACT IV: EDITORIAL CASE PLATES (BESPOKE ART)
+       ACT II: PINNED HORIZONTAL FILMSTRIP (GSAP)
        ========================================= */
-    .cases-sec {
-      padding: 112px 24px;
-      background: var(--bg-2);
+    .h-wrap {
+      position: relative;
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
     }
-    .case-stack { display: flex; flex-direction: column; gap: 40px; }
+    .h-header {
+      max-width: 1320px; margin: 0 auto;
+      padding: 64px 24px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    }
+    .h-title {
+      font-family: var(--font-display); font-size: clamp(1.85rem, 4vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.02;
+    }
+    .h-title .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--copper-bright); }
+    .h-counter {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--copper-bright);
+      letter-spacing: 0.1em;
+    }
 
-    .case-plate {
-      display: grid; grid-template-columns: 1fr; gap: 28px;
-      border-radius: 28px; overflow: hidden;
+    .h-viewport {
+      width: 100%; overflow: hidden; padding: 12px 24px 56px;
+    }
+    .h-track {
+      display: flex; gap: 24px; will-change: transform;
+    }
+    @media (max-width: 959px) {
+      .h-viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+      .h-track { width: max-content; }
+    }
+
+    .h-slide {
+      flex: 0 0 min(86vw, 540px);
+      scroll-snap-align: start;
+      border-radius: 28px;
       border: 1px solid var(--line-strong);
-      background: var(--bg);
-      transition: border-color 240ms ease;
+      background: linear-gradient(155deg, rgba(20, 20, 26, 0.95) 0%, rgba(9, 9, 12, 0.98) 100%);
+      padding: 36px 32px;
+      min-height: 390px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      position: relative; overflow: hidden;
     }
     @media (min-width: 960px) {
-      .case-plate { grid-template-columns: 1.15fr 0.85fr; gap: 0; }
+      .h-slide { flex: 0 0 46vw; max-width: 620px; min-height: 430px; padding: 44px; }
     }
-    @media (hover: hover) and (pointer: fine) {
-      .case-plate:hover { border-color: rgba(239, 131, 84, 0.55); }
-      .case-plate:hover .case-img { transform: scale(1.03); }
+    .h-ghost-num {
+      position: absolute; top: -18px; right: 20px;
+      font-family: var(--font-display); font-size: clamp(6rem, 12vw, 10rem);
+      font-weight: 800; line-height: 1; color: rgba(244, 239, 232, 0.04);
+      pointer-events: none; user-select: none;
     }
-    .case-media {
-      position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #0a0a0c;
+    .h-slide-tag {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--copper-bright);
     }
-    @media (min-width: 960px) { .case-media { aspect-ratio: auto; min-height: 380px; } }
-    .case-img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 600ms var(--ease-out);
+    .h-slide h3 {
+      font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin: 12px 0 14px;
     }
-    .case-body {
-      padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-    }
-    @media (min-width: 960px) { .case-body { padding: 44px; } }
-    .case-stat {
-      font-family: var(--font-mono); font-size: clamp(1.8rem, 3vw, 2.5rem);
-      font-weight: 600; color: var(--copper-bright); letter-spacing: -0.03em;
-      margin-bottom: 10px;
-    }
-    .case-body h3 {
-      font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-      font-weight: 700; line-height: 1.15; margin-bottom: 12px;
-    }
-    .case-body p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .h-slide p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+    .h-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      font-family: var(--font-mono); font-size: 0.7rem; padding: 5px 11px;
-      border-radius: 999px; border: 1px solid var(--line); color: var(--ivory);
-      background: rgba(244, 239, 232, 0.04);
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(244, 239, 232, 0.04);
+      color: var(--ivory);
     }
-    .case-foot {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 18px; border-top: 1px solid var(--line);
+    .h-progress-wrap {
+      max-width: 1320px; margin: 0 auto; padding: 0 24px 40px;
+    }
+    .h-progress-track {
+      width: 100%; height: 2px; background: var(--line); overflow: hidden;
+    }
+    .h-progress-fill {
+      width: 100%; height: 100%; background: var(--copper-bright);
+      transform-origin: left; transform: scaleX(0.25);
     }
 
     /* =========================================
-       ACT V: CINEMA SCREENING ROOM (5 VIMEO REELS)
+       ACT III: VELOCITY MARQUEE + MANIFESTO
+       ========================================= */
+    .marquee-band {
+      padding: 36px 0;
+      background: var(--copper);
+      color: var(--ink-dark);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .marquee-track {
+      display: flex; width: max-content; gap: 36px;
+      font-family: var(--font-display); font-size: clamp(1.6rem, 3.8vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase;
+      animation: marqueeRun 22s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track span.dot { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+    @keyframes marqueeRun {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .manifesto-sec {
+      padding: 112px 24px;
+      background: rgba(5, 5, 6, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .manifesto-copy {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 4vw, 3.55rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+      max-width: 1100px;
+    }
+    .m-w {
+      display: inline-block; color: rgba(244, 239, 232, 0.16);
+      transition: color 180ms ease; margin-right: 0.22em;
+    }
+    .m-w.lit { color: var(--ivory); }
+    .m-w.acc.lit { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--copper-bright); }
+
+    /* =========================================
+       ACT IV: INTERACTIVE CASE ARCHIVE STAGE
+       ========================================= */
+    .archive-sec {
+      padding: 112px 24px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+    }
+    .archive-grid {
+      display: grid; grid-template-columns: 1fr; gap: 36px; margin-top: 48px; align-items: start;
+    }
+    @media (min-width: 980px) {
+      .archive-grid { grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
+    }
+
+    .archive-list { display: flex; flex-direction: column; }
+    .archive-row {
+      width: 100%; text-align: left;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      transition: padding-left 240ms var(--ease-out), border-color 220ms ease;
+    }
+    .archive-row:last-child { border-bottom: 1px solid var(--line); }
+    .archive-row.active {
+      border-top-color: var(--copper-bright);
+      padding-left: 14px;
+    }
+    .row-left { display: flex; align-items: baseline; gap: 16px; }
+    .row-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--dim); }
+    .archive-row.active .row-num { color: var(--copper-bright); }
+    .row-title {
+      font-family: var(--font-display); font-size: clamp(1.25rem, 2.4vw, 2rem);
+      font-weight: 700; letter-spacing: -0.03em; color: var(--muted);
+      transition: color 200ms ease;
+    }
+    .archive-row.active .row-title { color: var(--ivory); }
+    .row-kpi {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--copper-bright);
+      white-space: nowrap; flex-shrink: 0;
+    }
+
+    .archive-stage {
+      position: relative;
+      border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--line-strong); background: var(--bg);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    }
+    @media (min-width: 980px) {
+      .archive-stage { position: sticky; top: 100px; }
+    }
+    .stage-img-box {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0a0c;
+    }
+    .stage-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1.06);
+      transition: opacity 420ms var(--ease-out), transform 620ms var(--ease-out);
+    }
+    .stage-img.active { opacity: 1; transform: scale(1); }
+    .stage-info {
+      padding: 28px 30px 32px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .stage-role { font-family: var(--font-mono); font-size: 0.72rem; color: var(--copper-bright); text-transform: uppercase; letter-spacing: 0.1em; }
+    .stage-desc { color: var(--muted); font-size: 0.94rem; line-height: 1.65; }
+    .stage-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+    /* =========================================
+       ACT V: INTERACTIVE AI ROI CALCULATOR
+       ========================================= */
+    .calc-sec {
+      padding: 112px 24px;
+      background: rgba(5, 5, 6, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .calc-box {
+      margin-top: 44px;
+      border-radius: 28px; border: 1px solid var(--line-strong);
+      background: linear-gradient(155deg, #121218 0%, #09090c 100%);
+      padding: 32px 24px;
+      display: grid; grid-template-columns: 1fr; gap: 36px;
+    }
+    @media (min-width: 960px) {
+      .calc-box { padding: 48px; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center; }
+    }
+    .slider-group { display: flex; flex-direction: column; gap: 26px; }
+    .slider-label-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .slider-name { font-size: 0.92rem; font-weight: 600; color: var(--ivory); }
+    .slider-val { font-family: var(--font-mono); font-size: 1rem; color: var(--copper-bright); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(244, 239, 232, 0.14); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--copper-bright); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--copper-bright);
+    }
+
+    .calc-out-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    .out-card {
+      padding: 22px; border-radius: 20px;
+      border: 1px solid var(--line); background: rgba(244, 239, 232, 0.03);
+    }
+    .out-card.hi { border-color: rgba(242, 140, 92, 0.5); background: var(--copper-dim); }
+    .out-num {
+      font-family: var(--font-mono); font-size: clamp(1.1rem, 2vw, 1.85rem);
+      font-weight: 600; color: var(--ivory); display: block; margin-bottom: 4px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .out-card.hi .out-num { color: var(--copper-bright); }
+    .out-lbl { font-size: 0.78rem; color: var(--muted); }
+
+    /* =========================================
+       ACT VI: SCREENING ROOM & CLOSING PORTAL
        ========================================= */
     .reel-sec {
       padding: 112px 24px;
-      background: var(--bg);
+      background: var(--bg-elev);
       border-bottom: 1px solid var(--line);
     }
     .reel-grid {
+      margin-top: 44px;
       display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start;
     }
     @media (min-width: 1024px) {
       .reel-grid { grid-template-columns: 1.45fr 0.75fr; gap: 32px; }
     }
-    .projector {
+    .theater {
       border-radius: 24px; overflow: hidden;
       border: 1px solid var(--line-strong); background: #000;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
     }
-    .projector-aspect { position: relative; width: 100%; aspect-ratio: 16 / 9; }
-    .projector-aspect iframe {
+    .theater-aspect { position: relative; aspect-ratio: 16 / 9; }
+    .theater-aspect iframe {
       position: absolute; inset: 0; width: 100%; height: 100%;
       transition: opacity 220ms ease, filter 220ms ease;
     }
-    .projector-aspect iframe.switching { opacity: 0.25; filter: blur(4px); }
-    .projector-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px 22px; background: var(--bg-2); border-top: 1px solid var(--line);
-      font-family: var(--font-mono); font-size: 0.76rem;
+    .theater-aspect iframe.switching { opacity: 0.25; filter: blur(4px); }
+    .theater-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 22px; background: var(--bg); border-top: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.75rem;
     }
     .rack { display: flex; flex-direction: column; gap: 10px; }
-    .rack-item {
+    .rack-btn {
       width: 100%; text-align: left; padding: 15px 18px; border-radius: 16px;
-      border: 1px solid var(--line); background: var(--bg-2);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid var(--line); background: var(--bg);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
       transition: transform 160ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
     }
-    .rack-item:active { transform: scale(0.985); }
-    .rack-item.active { border-color: var(--copper-bright); background: var(--copper-soft); }
-    .rack-left { display: flex; align-items: center; gap: 14px; }
-    .rack-idx { font-family: var(--font-mono); font-size: 0.74rem; color: var(--dim); width: 22px; }
-    .rack-item.active .rack-idx { color: var(--copper-bright); font-weight: 600; }
-    .rack-name { display: block; font-weight: 600; font-size: 0.92rem; }
-    .rack-desc { font-size: 0.76rem; color: var(--muted); }
+    .rack-btn:active { transform: scale(0.985); }
+    .rack-btn.active { border-color: var(--copper-bright); background: var(--copper-dim); }
+    .rack-l { display: flex; align-items: center; gap: 14px; }
+    .rack-i { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); width: 22px; }
+    .rack-btn.active .rack-i { color: var(--copper-bright); font-weight: 600; }
+    .rack-n { display: block; font-weight: 600; font-size: 0.9rem; }
+    .rack-d { font-size: 0.75rem; color: var(--muted); }
     .rack-on { font-family: var(--font-mono); font-size: 0.66rem; color: var(--copper-bright); opacity: 0; }
-    .rack-item.active .rack-on { opacity: 1; }
+    .rack-btn.active .rack-on { opacity: 1; }
 
-    /* =========================================
-       ACT VI: CLOSING CTA & FOOTER
-       ========================================= */
+    /* Closing Portal */
     .closing {
-      padding: 104px 24px 52px;
-      background: var(--bg-2);
+      padding: 108px 24px 52px;
+      background: rgba(5, 5, 6, 0.92);
     }
-    .closing-card {
-      max-width: 1280px; margin: 0 auto;
-      padding: 40px 24px; border-radius: 28px;
+    .portal-card {
+      max-width: 1320px; margin: 0 auto;
+      padding: 44px 28px; border-radius: 32px;
       border: 1px solid var(--line-strong);
-      background:
-        radial-gradient(60% 80% at 88% 18%, rgba(216, 107, 63, 0.25) 0%, transparent 70%),
-        var(--bg);
+      background: radial-gradient(65% 85% at 86% 18%, rgba(216, 107, 63, 0.28) 0%, transparent 70%), var(--bg-elev);
       display: flex; flex-direction: column; gap: 28px; align-items: flex-start;
     }
     @media (min-width: 900px) {
-      .closing-card {
-        padding: 68px 56px; border-radius: 32px;
-        flex-direction: row; align-items: flex-end; justify-content: space-between;
-      }
+      .portal-card { padding: 72px 60px; flex-direction: row; align-items: flex-end; justify-content: space-between; }
     }
-    .closing-card > div { min-width: 0; max-width: 100%; }
-    .closing-h2 {
+    .portal-card > div { min-width: 0; max-width: 100%; }
+    .portal-h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3.8vw, 3.4rem);
-      font-weight: 800; line-height: 1.06; letter-spacing: -0.03em;
-      max-width: 720px;
+      font-size: clamp(1.65rem, 4.2vw, 3.8rem);
+      font-weight: 800; line-height: 1.04; letter-spacing: -0.035em;
+      max-width: 740px;
     }
-    .closing-h2 .serif {
-      font-family: var(--font-serif); font-style: italic; font-weight: 400;
-      color: var(--copper-bright);
-    }
-    .closing-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .portal-h2 .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--copper-bright); }
+    .portal-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .foot-bar {
-      max-width: 1280px; margin: 40px auto 0; padding-top: 22px;
+      max-width: 1320px; margin: 40px auto 0; padding-top: 22px;
       border-top: 1px solid var(--line);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim);
     }
 
+    /* Fullscreen Showreel Modal */
+    .modal {
+      position: fixed; inset: 0; z-index: 180;
+      background: rgba(4, 4, 5, 0.94); backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease-out);
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-inner {
+      width: 100%; max-width: 1040px;
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--line-strong); background: #000;
+      transform: scale(0.96); transition: transform 280ms var(--ease-out);
+    }
+    .modal.open .modal-inner { transform: scale(1); }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; background: var(--bg-elev); border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.74rem;
+    }
+    .modal-video { position: relative; aspect-ratio: 16 / 9; }
+    .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .m-word { color: var(--ivory) !important; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .preloader { display: none !important; }
+      .marquee-track, .orbital-svg { animation: none !important; }
+      .m-w { color: var(--ivory) !important; }
     }
   </style>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+  <!-- CINEMA PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-top">
+      <span>EDUARDO MENDOZA · ARCHIVE 2026</span>
+      <span>AI GROWTH ARCHITECTURE</span>
+    </div>
+    <div class="pre-center">
+      <div class="pre-name">CREATIVE OPS</div>
+      <div class="pre-count" id="pre-count">00</div>
+    </div>
+    <div class="pre-bar-track"><div class="pre-bar-fill" id="pre-bar"></div></div>
+  </div>
 
-  <!-- HEADER HUD -->
+  <!-- CONTEXTUAL MAGNETIC CURSOR -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- FIXED THREE.JS 3D WEBGL STAGE -->
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-line" id="scroll-line" aria-hidden="true"></div>
+
+  <!-- FLOATING HUD -->
   <header class="hud" id="hud">
     <div class="hud-inner">
       <a href="#inicio" class="brand" aria-label="Eduardo Mendoza Inicio">
-        <span class="brand-badge">EM<span>.</span></span>
-        <span class="brand-label">Eduardo Mendoza</span>
+        <span class="brand-circle">EM<span>.</span></span>
+        <span class="brand-txt">Eduardo Mendoza</span>
       </a>
       <nav class="hud-nav" aria-label="Navegación principal">
-        <a href="#manifiesto" class="hud-link">Manifiesto</a>
-        <a href="#simulador" class="hud-link">Arquitectura IA</a>
-        <a href="#casos" class="hud-link">Casos</a>
-        <a href="#reel" class="hud-link">Master Reel</a>
+        <a href="#sistema" class="hud-link">Sistema</a>
+        <a href="#archivo" class="hud-link">Archivo</a>
+        <a href="#calculadora" class="hud-link">Simulador IA</a>
+        <a href="#reel" class="hud-link">Showreel</a>
       </nav>
-      <div class="hud-actions">
-        <a href="mailto:eduardoj-7@hotmail.com" class="btn-pill">Iniciar Proyecto</a>
-        <button class="menu-btn" id="menu-open" aria-label="Abrir menú">
+      <div class="hud-right">
+        <a href="mailto:eduardoj-7@hotmail.com" class="btn-pill" data-cursor="CONTACTO">Iniciar Proyecto</a>
+        <button class="burger" id="burger" aria-label="Abrir menú">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
       </div>
@@ -557,268 +756,274 @@
 
   <!-- MOBILE DRAWER -->
   <div class="drawer" id="drawer" aria-hidden="true">
-    <button class="drawer-close" id="menu-close" aria-label="Cerrar menú">
+    <button class="drawer-x" id="drawer-x" aria-label="Cerrar menú">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <a href="#inicio" class="drawer-link">01. Inicio</a>
-    <a href="#manifiesto" class="drawer-link">02. Manifiesto</a>
-    <a href="#simulador" class="drawer-link">03. Arquitectura IA</a>
-    <a href="#casos" class="drawer-link">04. Casos de Impacto</a>
+    <a href="#sistema" class="drawer-link">02. El Sistema</a>
+    <a href="#archivo" class="drawer-link">03. Archivo de Impacto</a>
+    <a href="#calculadora" class="drawer-link">04. Simulador IA</a>
     <a href="#reel" class="drawer-link">05. Master Reel</a>
   </div>
 
   <main>
-    <!-- ACT I: KINETIC LIGHTFIELD HERO -->
+    <!-- ACT I: MONUMENTAL 3D WEBGL HERO -->
     <section id="inicio" class="hero">
-      <canvas id="lightfield" aria-hidden="true"></canvas>
+      <div class="hero-top-meta">
+        <span>CREATIVE OPERATIONS &amp; AI GROWTH LEAD</span>
+        <span class="status-chip"><span class="live-dot"></span>COLOMBIA · PERÚ · DISPONIBLE Q4</span>
+      </div>
 
-      <div class="hero-inner">
+      <div class="hero-center">
         <div>
-          <span class="kicker">AI Growth Architect · Creative Operations Lead</span>
-          <h1 class="hero-h1">
-            Sistemas creativos que <span class="serif">escalan ventas</span> con IA.
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">EDUARDO</span></span>
+            <span class="line-mask"><span class="line-inner">MENDOZA</span></span>
+            <span class="serif-sub">Ingeniería de ventas con dirección creativa e IA.</span>
           </h1>
-          <p class="hero-copy">
-            Soy <strong>Eduardo Mendoza</strong>. Conecto psicología del consumidor, agentes de IA y dirección audiovisual de alto rendimiento para marcas en Colombia y Perú.
-          </p>
-          <div class="hero-btns">
-            <a href="#reel" class="btn-pill">
-              Ver Master Reel
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="https://wa.me/573148641874" target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp Directo ↗</a>
-          </div>
         </div>
 
-        <div class="hero-plate">
-          <img class="hero-plate-bg" src="assets/triadlab.jpg" alt="" aria-hidden="true" />
-          <img
-            class="hero-portrait"
-            src="https://i.postimg.cc/yd2YDnv1/Chat-GPT-Image-26-abr-2026-12-35-42.png"
-            alt="Eduardo Mendoza — AI Growth Architect"
-            referrerpolicy="no-referrer"
-            onerror="this.style.display='none';"
-          />
-          <div class="hero-plate-hud">
-            <span>EDUARDO MENDOZA · COL / PER</span>
-            <span class="live-pill"><span class="live-dot"></span>Disponible Q4</span>
-          </div>
+        <div class="hero-right-col">
+          <button class="orbital-btn" id="open-reel-modal" data-cursor="PLAY REEL" aria-label="Reproducir Showreel">
+            <svg class="orbital-svg" viewBox="0 0 140 140">
+              <defs><path id="circlePath" d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0"/></defs>
+              <text fill="#f4efe8" font-family="JetBrains Mono, monospace" font-size="9.2" letter-spacing="3.2">
+                <textPath href="#circlePath">PLAY SHOWREEL · 2026 · PLAY SHOWREEL · </textPath>
+              </text>
+            </svg>
+            <span class="orbital-play">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            </span>
+          </button>
+          <p class="hero-desc">
+            Diseño <strong>sistemas creativos con agentes de IA</strong>, hooks de respuesta directa y generative media que sostienen operaciones de <strong>$500M COP/mes</strong>.
+          </p>
         </div>
       </div>
 
-      <div class="telemetry">
-        <div>
-          <span class="tel-val">$500M COP</span>
-          <span class="tel-lbl">Facturación mensual sostenida (Motomellos)</span>
-        </div>
-        <div>
-          <span class="tel-val">-70%</span>
-          <span class="tel-lbl">Tiempo de iteración creativa con agentes IA</span>
-        </div>
-        <div>
-          <span class="tel-val">Colombia & Perú</span>
-          <span class="tel-lbl">Equipos creativos dirigidos a escala</span>
-        </div>
-        <div>
-          <span class="tel-val">5 Reels</span>
-          <span class="tel-lbl">Catálogo activo de performance & high-ticket</span>
-        </div>
+      <div class="hero-telemetry">
+        <div><span class="tel-v">$500M COP</span><span class="tel-l">Facturación mensual sostenida (Motomellos)</span></div>
+        <div><span class="tel-v">-70%</span><span class="tel-l">Tiempo de iteración creativa con agentes IA</span></div>
+        <div><span class="tel-v">2 Mercados</span><span class="tel-l">Equipos liderados en Colombia &amp; Perú</span></div>
+        <div><span class="tel-v">5 Reels</span><span class="tel-l">Catálogo activo de performance &amp; luxury</span></div>
       </div>
     </section>
 
-    <!-- ACT II: SCROLL-SCRUBBED KINETIC MANIFESTO -->
-    <section id="manifiesto" class="manifesto-sec">
+    <!-- ACT II: GSAP PINNED HORIZONTAL FILMSTRIP -->
+    <section id="sistema" class="h-wrap">
+      <div class="h-header">
+        <div>
+          <span class="kicker">02 / Arquitectura Operativa</span>
+          <h2 class="h-title">Cuatro motores en <span class="serif">una sola máquina.</span></h2>
+        </div>
+        <span class="h-counter" id="h-counter">01 / 04 · SCROLL →</span>
+      </div>
+
+      <div class="h-viewport">
+        <div class="h-track" id="h-track">
+          <article class="h-slide">
+            <span class="h-ghost-num">01</span>
+            <div>
+              <span class="h-slide-tag">FASE 01 · PSICOLOGÍA</span>
+              <h3>Psicología del Consumidor &amp; Hooks 0–3s</h3>
+              <p>Antes de abrir Premiere o un LLM, disecciono objeciones, sesgos y ángulos de venta directa para diseñar los primeros 3 segundos que detienen el scroll y bajan el CPA.</p>
+            </div>
+            <div class="h-chips"><span class="chip">Direct Response</span><span class="chip">Retención Algorítmica</span><span class="chip">Copy de Venta</span></div>
+          </article>
+
+          <article class="h-slide">
+            <span class="h-ghost-num">02</span>
+            <div>
+              <span class="h-slide-tag">FASE 02 · AGENTES IA</span>
+              <h3>Creative Operations con Claude &amp; Gemini</h3>
+              <p>Transformo flujos artesanales en pipelines asistidos por agentes de IA que multiplican la matriz de guiones e iteraciones reduciendo en un 70% los tiempos de entrega.</p>
+            </div>
+            <div class="h-chips"><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">-70% Tiempo</span><span class="chip">Automatización</span></div>
+          </article>
+
+          <article class="h-slide">
+            <span class="h-ghost-num">03</span>
+            <div>
+              <span class="h-slide-tag">FASE 03 · GENERATIVE MEDIA</span>
+              <h3>Video Sintético + Finishing de Estudio</h3>
+              <p>Entrenamiento de LoRAs, Stable Diffusion, HeyGen y clonación de voz ensamblados bajo estándar comercial en Adobe Premiere, After Effects, Photoshop, Illustrator y Figma.</p>
+            </div>
+            <div class="h-chips"><span class="chip">Stable Diffusion</span><span class="chip">LoRAs</span><span class="chip">HeyGen</span><span class="chip">Premiere &amp; AE</span></div>
+          </article>
+
+          <article class="h-slide">
+            <span class="h-ghost-num">04</span>
+            <div>
+              <span class="h-slide-tag">FASE 04 · ESCALA COMERCIAL</span>
+              <h3>Ingeniería de Ventas &amp; ROAS Sostenible</h3>
+              <p>Cada pieza entra a un ciclo vivo de medición y reemplazo creativo. Así sostuvimos operaciones comerciales de $500M COP mensuales y expansión regional en Colombia y Perú.</p>
+            </div>
+            <div class="h-chips"><span class="chip">$500M COP/mes</span><span class="chip">ROAS</span><span class="chip">Colombia &amp; Perú</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="h-progress-wrap">
+        <div class="h-progress-track"><div class="h-progress-fill" id="h-progress"></div></div>
+      </div>
+    </section>
+
+    <!-- ACT III: VELOCITY MARQUEE + KINETIC MANIFESTO -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI GROWTH ARCHITECTURE</span><span class="dot">✦</span>
+        <span>CREATIVE OPERATIONS</span><span class="dot">✦</span>
+        <span>DIRECT RESPONSE VIDEO</span><span class="dot">✦</span>
+        <span>GENERATIVE MEDIA</span><span class="dot">✦</span>
+        <span>AI GROWTH ARCHITECTURE</span><span class="dot">✦</span>
+        <span>CREATIVE OPERATIONS</span><span class="dot">✦</span>
+        <span>DIRECT RESPONSE VIDEO</span><span class="dot">✦</span>
+        <span>GENERATIVE MEDIA</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <section class="manifesto-sec">
       <div class="container">
-        <span class="kicker">02 / Manifiesto Operativo</span>
-        <p class="manifesto-text" id="manifesto-text">
+        <span class="kicker">03 / Manifiesto</span>
+        <p class="manifesto-copy" id="manifesto-copy">
           La creatividad sin sistema es suerte. El rendimiento sin dirección de arte es ruido. Yo construyo pipelines donde los agentes de IA multiplican la velocidad y la psicología del consumidor convierte cada segundo de atención en facturación real.
         </p>
       </div>
     </section>
 
-    <!-- ACT III: INTERACTIVE AI PIPELINE SIMULATOR -->
-    <section id="simulador" class="sim-sec">
+    <!-- ACT IV: INTERACTIVE HOVER-REVEAL CASE STUDY ARCHIVE -->
+    <section id="archivo" class="archive-sec">
       <div class="container">
-        <div class="sec-head">
-          <span class="kicker">03 / Arquitectura de Operaciones</span>
-          <h2 class="sec-h2">Compara una agencia tradicional vs. <span class="serif">mi sistema con IA.</span></h2>
-          <p class="sec-sub">Alterna entre ambos modelos para ver el impacto real en velocidad creativa, volumen de testeo de hooks y reducción de CPA.</p>
-        </div>
+        <span class="kicker">04 / Archivo de Impacto</span>
+        <h2 class="h-title">Casos reales con <span class="serif">métricas verificables.</span></h2>
 
-        <div class="sim-shell">
-          <div>
-            <div class="sim-toggle-group" role="tablist" aria-label="Comparador de operación creativa">
-              <button class="sim-tab active" role="tab" aria-selected="true" data-mode="ai">Arquitectura Eduardo + IA</button>
-              <button class="sim-tab" role="tab" aria-selected="false" data-mode="trad">Operación Tradicional</button>
-            </div>
-
-            <div class="sim-metrics">
-              <div class="sim-card accent">
-                <span class="sim-card-val" id="sim-time">-70%</span>
-                <span class="sim-card-lbl">Tiempo de iteración creativa</span>
-              </div>
-              <div class="sim-card">
-                <span class="sim-card-val" id="sim-hooks">40+ / mes</span>
-                <span class="sim-card-lbl">Variaciones de hooks testeadas</span>
-              </div>
-              <div class="sim-card">
-                <span class="sim-card-val" id="sim-cycle">72 horas</span>
-                <span class="sim-card-lbl">De brief a campaña en pauta</span>
-              </div>
-              <div class="sim-card accent">
-                <span class="sim-card-val" id="sim-rev">$500M COP</span>
-                <span class="sim-card-lbl">Escala comercial probada/mes</span>
-              </div>
-            </div>
+        <div class="archive-grid">
+          <div class="archive-list" role="tablist" aria-label="Archivo de casos">
+            <button class="archive-row active" role="tab" aria-selected="true" data-case="0" data-cursor="EXPLORAR">
+              <div class="row-left"><span class="row-num">01</span><span class="row-title">Triadlab &amp; Code</span></div>
+              <span class="row-kpi">-70% ITERACIÓN</span>
+            </button>
+            <button class="archive-row" role="tab" aria-selected="false" data-case="1" data-cursor="EXPLORAR">
+              <div class="row-left"><span class="row-num">02</span><span class="row-title">Motomellos</span></div>
+              <span class="row-kpi">$500M COP/MES</span>
+            </button>
+            <button class="archive-row" role="tab" aria-selected="false" data-case="2" data-cursor="EXPLORAR">
+              <div class="row-left"><span class="row-num">03</span><span class="row-title">Real Estate &amp; Luxury</span></div>
+              <span class="row-kpi">HIGH-TICKET</span>
+            </button>
+            <button class="archive-row" role="tab" aria-selected="false" data-case="3" data-cursor="EXPLORAR">
+              <div class="row-left"><span class="row-num">04</span><span class="row-title">Antopijamas</span></div>
+              <span class="row-kpi">E-COMMERCE SCALE</span>
+            </button>
           </div>
 
-          <div class="sim-stack" id="sim-stack">
-            <div class="sim-row lit"><span>01. AGENTES LLM (CLAUDE + GEMINI)</span><span>GUIONES EN MINUTOS</span></div>
-            <div class="sim-row"><span>02. GENERATIVE MEDIA (SD + LORAS + HEYGEN)</span><span>PRODUCCIÓN SINTÉTICA</span></div>
-            <div class="sim-row lit"><span>03. ARQUITECTURA DE HOOKS 0–3s</span><span>CPA A LA BAJA</span></div>
-            <div class="sim-row"><span>04. FINISHING PRO (PREMIERE + AE + FIGMA)</span><span>ESTÁNDAR COMERCIAL</span></div>
+          <div class="archive-stage">
+            <div class="stage-img-box">
+              <img class="stage-img active" data-img="0" src="assets/triadlab.jpg" alt="Triadlab & Code" />
+              <img class="stage-img" data-img="1" src="assets/motomellos.jpg" alt="Motomellos" />
+              <img class="stage-img" data-img="2" src="assets/realestate.jpg" alt="Real Estate Luxury" />
+              <img class="stage-img" data-img="3" src="assets/antopijamas.jpg" alt="Antopijamas E-Commerce" />
+            </div>
+            <div class="stage-info">
+              <span class="stage-role" id="case-role">Creative Operations Lead · Colombia &amp; Perú</span>
+              <p class="stage-desc" id="case-desc">Dirección de estrategia creativa regional e implementación de flujos con agentes de IA para reducir tiempos de iteración en un 70% manteniendo consistencia de marca.</p>
+              <div class="stage-foot">
+                <div class="h-chips" id="case-chips"><span class="chip">Escalabilidad</span><span class="chip">Agentes IA</span></div>
+                <a id="case-link" href="https://vimeo.com/1197877137" target="_blank" rel="noopener noreferrer" class="btn-pill" data-cursor="VER VIMEO">Ver caso en Vimeo ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT IV: BESPOKE EDITORIAL CASE PLATES -->
-    <section id="casos" class="cases-sec">
+    <!-- ACT V: INTERACTIVE LIVE ROI & VELOCITY SIMULATOR -->
+    <section id="calculadora" class="calc-sec">
       <div class="container">
-        <div class="sec-head">
-          <span class="kicker">04 / Experiencia Estratégica</span>
-          <h2 class="sec-h2">Casos reales con <span class="serif">métricas verificables.</span></h2>
-        </div>
+        <span class="kicker">05 / Simulador Interactivo</span>
+        <h2 class="h-title">Proyecta el impacto de <span class="serif">tu operación con IA.</span></h2>
 
-        <div class="case-stack">
-          <!-- Case 1: Triadlab -->
-          <article class="case-plate">
-            <div class="case-media">
-              <img class="case-img" src="assets/triadlab.jpg" alt="Triadlab & Code Creative Operations" loading="lazy" />
-            </div>
-            <div class="case-body">
-              <div>
-                <div class="case-stat">-70% Iteración</div>
-                <h3>Creative Operations Lead — Triadlab & Code</h3>
-                <p>Dirección estratégica para Colombia y Perú. Implementación de flujos con agentes de IA para multiplicar la velocidad de entrega manteniendo rigor visual y algoritmos de retención.</p>
-                <div class="case-tags">
-                  <span class="chip">Colombia & Perú</span>
-                  <span class="chip">Agentes IA</span>
-                  <span class="chip">Escalabilidad</span>
-                </div>
+        <div class="calc-box">
+          <div class="slider-group">
+            <div>
+              <div class="slider-label-row">
+                <span class="slider-name">Inversión mensual en pauta (USD)</span>
+                <span class="slider-val" id="val-spend">$20,000</span>
               </div>
-              <div class="case-foot">
-                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--dim);">CASE 01</span>
-                <a href="https://vimeo.com/1197877137" target="_blank" rel="noopener noreferrer" class="btn-outline">Ver producción en Vimeo ↗</a>
-              </div>
+              <input type="range" id="in-spend" min="5000" max="100000" step="5000" value="20000" aria-label="Inversión mensual en pauta" />
             </div>
-          </article>
 
-          <!-- Case 2: Motomellos -->
-          <article class="case-plate">
-            <div class="case-media">
-              <img class="case-img" src="assets/motomellos.jpg" alt="Motomellos Performance Creative" loading="lazy" />
-            </div>
-            <div class="case-body">
-              <div>
-                <div class="case-stat">$500M COP/mes</div>
-                <h3>Senior Performance Creator — Motomellos</h3>
-                <p>Ingeniería de ventas aplicada a video: diseño y testeo continuo de hooks de venta directa que redujeron el CPA y sostuvieron operaciones comerciales de $500M COP mensuales.</p>
-                <div class="case-tags">
-                  <span class="chip">Direct Response</span>
-                  <span class="chip">ROAS</span>
-                  <span class="chip">Performance Video</span>
-                </div>
+            <div>
+              <div class="slider-label-row">
+                <span class="slider-name">Piezas creativas actuales / mes</span>
+                <span class="slider-val" id="val-creatives">12 piezas</span>
               </div>
-              <div class="case-foot">
-                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--dim);">CASE 02</span>
-                <a href="https://vimeo.com/1197871468" target="_blank" rel="noopener noreferrer" class="btn-outline">Ver producción en Vimeo ↗</a>
-              </div>
+              <input type="range" id="in-creatives" min="4" max="60" step="2" value="12" aria-label="Piezas creativas actuales por mes" />
             </div>
-          </article>
 
-          <!-- Case 3: Real Estate -->
-          <article class="case-plate">
-            <div class="case-media">
-              <img class="case-img" src="assets/realestate.jpg" alt="Bienes Raíces & Luxury Content" loading="lazy" />
+            <p style="font-size:0.84rem; color:var(--muted); line-height:1.6;">
+              Cálculo basado en el benchmark real de mis operaciones: <strong style="color:var(--ivory);">-70% en tiempo de iteración</strong> con agentes LLM y multiplicación de testeo de hooks 0–3s.
+            </p>
+          </div>
+
+          <div class="calc-out-grid">
+            <div class="out-card hi">
+              <span class="out-num" id="out-hooks">54 / mes</span>
+              <span class="out-lbl">Variaciones de hooks con mi pipeline IA</span>
             </div>
-            <div class="case-body">
-              <div>
-                <div class="case-stat">High-Ticket</div>
-                <h3>Content Consultant — Real Estate & Luxury</h3>
-                <p>Dirección creativa y contenido High-Ticket para constructoras y sector hotelero. Traducción de proyectos arquitectónicos complejos en narrativas visuales de alta conversión.</p>
-                <div class="case-tags">
-                  <span class="chip">Luxury</span>
-                  <span class="chip">Bienes Raíces</span>
-                  <span class="chip">Dirección de Arte</span>
-                </div>
-              </div>
-              <div class="case-foot">
-                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--dim);">CASE 03</span>
-                <a href="https://vimeo.com/1186781287" target="_blank" rel="noopener noreferrer" class="btn-outline">Ver producción en Vimeo ↗</a>
-              </div>
+            <div class="out-card">
+              <span class="out-num" id="out-hours">126 hrs</span>
+              <span class="out-lbl">Horas operativas ahorradas cada mes</span>
             </div>
-          </article>
+            <div class="out-card">
+              <span class="out-num" id="out-cpa">-32% CPA</span>
+              <span class="out-lbl">Optimización proyectada por velocidad de testeo</span>
+            </div>
+            <div class="out-card hi">
+              <span class="out-num" id="out-saved">$6,400 / mes</span>
+              <span class="out-lbl">Eficiencia recuperada en pauta mensual</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT V: CINEMA SCREENING ROOM -->
+    <!-- ACT VI: CINEMA SCREENING ROOM (5 VIMEO REELS) -->
     <section id="reel" class="reel-sec">
       <div class="container">
-        <div class="sec-head">
-          <span class="kicker">05 / Screening Room</span>
-          <h2 class="sec-h2">Vimeo <span class="serif">Master Reel</span> Hub.</h2>
-          <p class="sec-sub">Explora las 5 producciones clave del catálogo en pantalla principal.</p>
-        </div>
+        <span class="kicker">06 / Screening Room</span>
+        <h2 class="h-title">Vimeo <span class="serif">Master Reel</span> Hub.</h2>
 
         <div class="reel-grid">
-          <div class="projector">
-            <div class="projector-aspect">
-              <iframe
-                id="reel-frame"
-                src="https://player.vimeo.com/video/1186771867?autoplay=1&loop=1&muted=1"
-                frameborder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowfullscreen
-                title="Proyector Master Reel"
-              ></iframe>
+          <div class="theater">
+            <div class="theater-aspect">
+              <iframe id="reel-frame" src="https://player.vimeo.com/video/1186771867?autoplay=1&loop=1&muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Master Reel Proyector"></iframe>
             </div>
-            <div class="projector-bar">
+            <div class="theater-bar">
               <span id="reel-title" style="color:var(--ivory);">01 · Vídeo Reel Presentación</span>
               <a href="https://vimeo.com/user224408964" target="_blank" rel="noopener noreferrer" style="color:var(--copper-bright);">Canal completo en Vimeo ↗</a>
             </div>
           </div>
 
           <div class="rack" role="tablist" aria-label="Catálogo Master Reel">
-            <button class="rack-item active" role="tab" aria-selected="true"
-              data-url="https://player.vimeo.com/video/1186771867?autoplay=1&loop=1&muted=1"
-              data-title="01 · Vídeo Reel Presentación">
-              <div class="rack-left"><span class="rack-idx">01</span><div><span class="rack-name">Vídeo Reel Presentación</span><span class="rack-desc">Creative Operations & IA</span></div></div>
+            <button class="rack-btn active" role="tab" aria-selected="true" data-url="https://player.vimeo.com/video/1186771867?autoplay=1&loop=1&muted=1" data-title="01 · Vídeo Reel Presentación" data-cursor="PROYECTAR">
+              <div class="rack-l"><span class="rack-i">01</span><div><span class="rack-n">Vídeo Reel Presentación</span><span class="rack-d">Creative Operations &amp; IA</span></div></div>
               <span class="rack-on">ON AIR</span>
             </button>
-            <button class="rack-item" role="tab" aria-selected="false"
-              data-url="https://player.vimeo.com/video/1186781287?autoplay=1&loop=1&muted=1"
-              data-title="02 · Bienes Raíces & Luxury">
-              <div class="rack-left"><span class="rack-idx">02</span><div><span class="rack-name">Bienes Raíces & Luxury</span><span class="rack-desc">Estrategias High-Ticket</span></div></div>
+            <button class="rack-btn" role="tab" aria-selected="false" data-url="https://player.vimeo.com/video/1186781287?autoplay=1&loop=1&muted=1" data-title="02 · Bienes Raíces & Luxury" data-cursor="PROYECTAR">
+              <div class="rack-l"><span class="rack-i">02</span><div><span class="rack-n">Bienes Raíces &amp; Luxury</span><span class="rack-d">Estrategias High-Ticket</span></div></div>
               <span class="rack-on">ON AIR</span>
             </button>
-            <button class="rack-item" role="tab" aria-selected="false"
-              data-url="https://player.vimeo.com/video/1197871350?autoplay=1&loop=1&muted=1"
-              data-title="03 · Antopijamas E-Commerce">
-              <div class="rack-left"><span class="rack-idx">03</span><div><span class="rack-name">Antopijamas</span><span class="rack-desc">E-Commerce & Conversión</span></div></div>
+            <button class="rack-btn" role="tab" aria-selected="false" data-url="https://player.vimeo.com/video/1197871350?autoplay=1&loop=1&muted=1" data-title="03 · Antopijamas E-Commerce" data-cursor="PROYECTAR">
+              <div class="rack-l"><span class="rack-i">03</span><div><span class="rack-n">Antopijamas</span><span class="rack-d">E-Commerce &amp; Conversión</span></div></div>
               <span class="rack-on">ON AIR</span>
             </button>
-            <button class="rack-item" role="tab" aria-selected="false"
-              data-url="https://player.vimeo.com/video/1197871468?autoplay=1&loop=1&muted=1"
-              data-title="04 · Motomellos Performance">
-              <div class="rack-left"><span class="rack-idx">04</span><div><span class="rack-name">Motomellos</span><span class="rack-desc">Ventas de $500M COP/mes</span></div></div>
+            <button class="rack-btn" role="tab" aria-selected="false" data-url="https://player.vimeo.com/video/1197871468?autoplay=1&loop=1&muted=1" data-title="04 · Motomellos Performance" data-cursor="PROYECTAR">
+              <div class="rack-l"><span class="rack-i">04</span><div><span class="rack-n">Motomellos</span><span class="rack-d">Ventas de $500M COP/mes</span></div></div>
               <span class="rack-on">ON AIR</span>
             </button>
-            <button class="rack-item" role="tab" aria-selected="false"
-              data-url="https://player.vimeo.com/video/1197877137?autoplay=1&loop=1&muted=1"
-              data-title="05 · Triadlab & Code Operations">
-              <div class="rack-left"><span class="rack-idx">05</span><div><span class="rack-name">Triadlab & Code</span><span class="rack-desc">Liderazgo & Operación IA</span></div></div>
+            <button class="rack-btn" role="tab" aria-selected="false" data-url="https://player.vimeo.com/video/1197877137?autoplay=1&loop=1&muted=1" data-title="05 · Triadlab & Code Operations" data-cursor="PROYECTAR">
+              <div class="rack-l"><span class="rack-i">05</span><div><span class="rack-n">Triadlab &amp; Code</span><span class="rack-d">Liderazgo &amp; Operación IA</span></div></div>
               <span class="rack-on">ON AIR</span>
             </button>
           </div>
@@ -827,16 +1032,16 @@
     </section>
   </main>
 
-  <!-- ACT VI: CLOSING CTA -->
+  <!-- CLOSING PORTAL -->
   <footer class="closing">
-    <div class="closing-card">
+    <div class="portal-card">
       <div>
-        <span class="kicker">Disponible para liderazgo & consultoría</span>
-        <h2 class="closing-h2">Construyamos tu próximo <span class="serif">sistema de crecimiento.</span></h2>
+        <span class="kicker">Disponible para dirección &amp; consultoría</span>
+        <h2 class="portal-h2">Construyamos tu próximo <span class="serif">sistema de crecimiento.</span></h2>
       </div>
-      <div class="closing-btns">
-        <a href="mailto:eduardoj-7@hotmail.com" class="btn-pill">eduardoj-7@hotmail.com</a>
-        <a href="https://wa.me/573148641874" target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp ↗</a>
+      <div class="portal-actions">
+        <button class="btn-pill" id="copy-email" data-cursor="COPIAR">eduardoj-7@hotmail.com</button>
+        <a href="https://wa.me/573148641874" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-cursor="WHATSAPP">WhatsApp Directo ↗</a>
       </div>
     </div>
     <div class="foot-bar">
@@ -845,164 +1050,393 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const bar = document.getElementById('progress-bar');
-      const hud = document.getElementById('hud');
+  <!-- FULLSCREEN SHOWREEL MODAL -->
+  <div class="modal" id="reel-modal" aria-hidden="true">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span>SHOWREEL 2026 — EDUARDO MENDOZA</span>
+        <button id="close-reel-modal" class="btn-ghost" style="padding:6px 14px;">Cerrar ✕</button>
+      </div>
+      <div class="modal-video">
+        <iframe id="modal-iframe" src="" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Showreel Fullscreen"></iframe>
+      </div>
+    </div>
+  </div>
 
-      // 1. Scroll progress + HUD blur
-      function onScroll() {
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // =========================================
+      // 1. CINEMA PRELOADER (FAST 650ms)
+      // =========================================
+      const preloader = document.getElementById('preloader');
+      const preCount = document.getElementById('pre-count');
+      const preBar = document.getElementById('pre-bar');
+      if (preloader && !reduced) {
+        let p = 0;
+        const start = performance.now();
+        const dur = 580;
+        function tick(now) {
+          p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          preCount.textContent = String(Math.round(eased * 100)).padStart(2, '0');
+          preBar.style.transform = `scaleX(${eased})`;
+          if (p < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            setTimeout(() => preloader.classList.add('done'), 120);
+          }
+        }
+        requestAnimationFrame(tick);
+      } else if (preloader) {
+        preloader.classList.add('done');
+      }
+
+      // =========================================
+      // 2. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER
+      // =========================================
+      let lenis = null;
+      if (!reduced && typeof Lenis !== 'undefined') {
+        lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.95 });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        if (typeof ScrollTrigger !== 'undefined') {
+          lenis.on('scroll', ScrollTrigger.update);
+        }
+      }
+
+      // Scroll progress + HUD blur
+      const scrollLine = document.getElementById('scroll-line');
+      const hud = document.getElementById('hud');
+      let scrollRatio = 0;
+      function updateScrollUI() {
         const st = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, st / max)) : 0})`;
+        scrollRatio = max > 0 ? Math.min(1, Math.max(0, st / max)) : 0;
+        scrollLine.style.transform = `scaleX(${scrollRatio})`;
         hud.classList.toggle('scrolled', st > 36);
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
 
-      // 2. Kinetic Copper-Obsidian Lightfield Canvas (Hero)
-      const canvas = document.getElementById('lightfield');
-      if (canvas && !reduced) {
-        const ctx = canvas.getContext('2d');
-        let w, h, mx = 0.65, my = 0.45, tx = 0.65, ty = 0.45, t = 0;
-        function resize() {
-          w = canvas.width = canvas.offsetWidth;
-          h = canvas.height = canvas.offsetHeight;
+      // =========================================
+      // 3. REAL THREE.JS 3D WEBGL SCULPTURE + PARTICLES
+      // =========================================
+      const webglCanvas = document.getElementById('webgl-stage');
+      if (webglCanvas && typeof THREE !== 'undefined' && !reduced) {
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+          camera.position.z = 6.2;
+
+          // Lighting
+          const amb = new THREE.AmbientLight(0xf4efe8, 0.45);
+          scene.add(amb);
+          const pLight1 = new THREE.PointLight(0xf28c5c, 2.8, 25);
+          pLight1.position.set(4, 3, 5);
+          scene.add(pLight1);
+          const pLight2 = new THREE.PointLight(0xd86b3f, 1.8, 25);
+          pLight2.position.set(-5, -3, 3);
+          scene.add(pLight2);
+
+          // Sculptural Wireframe TorusKnot + Inner Faceted Core
+          const group = new THREE.Group();
+          const knotGeo = new THREE.TorusKnotGeometry(1.55, 0.42, 160, 28);
+          const knotMat = new THREE.MeshStandardMaterial({
+            color: 0xd86b3f,
+            emissive: 0x3b1508,
+            metalness: 0.85,
+            roughness: 0.22,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.34
+          });
+          const knot = new THREE.Mesh(knotGeo, knotMat);
+          group.add(knot);
+
+          const coreGeo = new THREE.IcosahedronGeometry(0.95, 2);
+          const coreMat = new THREE.MeshStandardMaterial({
+            color: 0x1a0d08,
+            emissive: 0x5c220c,
+            metalness: 0.9,
+            roughness: 0.18,
+            flatShading: true
+          });
+          const core = new THREE.Mesh(coreGeo, coreMat);
+          group.add(core);
+          group.position.x = window.innerWidth > 960 ? 1.55 : 0;
+          scene.add(group);
+
+          // 900 Copper-Ivory Depth Particles
+          const count = window.innerWidth < 768 ? 350 : 900;
+          const pos = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            pos[i * 3] = (Math.random() - 0.5) * 18;
+            pos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+            pos[i * 3 + 2] = (Math.random() - 0.5) * 12;
+          }
+          const partGeo = new THREE.BufferGeometry();
+          partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          const partMat = new THREE.PointsMaterial({
+            size: 0.032,
+            color: 0xf28c5c,
+            transparent: true,
+            opacity: 0.55
+          });
+          const particles = new THREE.Points(partGeo, partMat);
+          scene.add(particles);
+
+          let mx = 0, my = 0, tx = 0, ty = 0;
+          window.addEventListener('pointermove', (e) => {
+            tx = (e.clientX / window.innerWidth - 0.5) * 2;
+            ty = -(e.clientY / window.innerHeight - 0.5) * 2;
+          }, { passive: true });
+
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            group.position.x = window.innerWidth > 960 ? 1.55 : 0;
+          });
+
+          const clock = new THREE.Clock();
+          function animateWebGL() {
+            const t = clock.getElapsedTime();
+            mx += (tx - mx) * 0.04;
+            my += (ty - my) * 0.04;
+
+            knot.rotation.x = t * 0.14 + my * 0.45 + scrollRatio * 2.4;
+            knot.rotation.y = t * 0.22 + mx * 0.55 + scrollRatio * 3.1;
+            core.rotation.x = -t * 0.18;
+            core.rotation.y = -t * 0.25;
+            group.position.y = Math.sin(t * 0.8) * 0.18 - scrollRatio * 1.4;
+            particles.rotation.y = t * 0.03 + mx * 0.1;
+            particles.rotation.x = scrollRatio * 0.6;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animateWebGL);
+          }
+          animateWebGL();
+        } catch (e) {
+          // Graceful fallback if WebGL unavailable
         }
-        window.addEventListener('resize', resize);
-        resize();
-        window.addEventListener('pointermove', (e) => {
-          tx = e.clientX / window.innerWidth;
-          ty = e.clientY / window.innerHeight;
-        }, { passive: true });
-
-        function loop() {
-          t += 0.008;
-          mx += (tx - mx) * 0.04;
-          my += (ty - my) * 0.04;
-          ctx.clearRect(0, 0, w, h);
-
-          const g1 = ctx.createRadialGradient(w * mx, h * my, 0, w * mx, h * my, Math.max(w, h) * 0.65);
-          g1.addColorStop(0, 'rgba(216, 107, 63, 0.24)');
-          g1.addColorStop(0.45, 'rgba(216, 107, 63, 0.06)');
-          g1.addColorStop(1, 'rgba(5, 5, 6, 0)');
-          ctx.fillStyle = g1;
-          ctx.fillRect(0, 0, w, h);
-
-          const gx = w * (0.25 + Math.sin(t) * 0.08);
-          const gy = h * (0.75 + Math.cos(t * 0.8) * 0.08);
-          const g2 = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.45);
-          g2.addColorStop(0, 'rgba(239, 131, 84, 0.12)');
-          g2.addColorStop(1, 'rgba(5, 5, 6, 0)');
-          ctx.fillStyle = g2;
-          ctx.fillRect(0, 0, w, h);
-
-          requestAnimationFrame(loop);
-        }
-        requestAnimationFrame(loop);
       }
 
-      // 3. Scroll-Scrubbed Kinetic Manifesto (Word-by-word illumination)
-      const mEl = document.getElementById('manifesto-text');
+      // =========================================
+      // 4. GSAP HORIZONTAL PINNED FILMSTRIP (DESKTOP)
+      // =========================================
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !reduced) {
+        gsap.registerPlugin(ScrollTrigger);
+        const hWrap = document.getElementById('sistema');
+        const hTrack = document.getElementById('h-track');
+        const hProgress = document.getElementById('h-progress');
+        const hCounter = document.getElementById('h-counter');
+
+        if (window.innerWidth >= 960 && hWrap && hTrack) {
+          const getDist = () => Math.max(0, hTrack.scrollWidth - window.innerWidth + 80);
+          gsap.to(hTrack, {
+            x: () => -getDist(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: hWrap,
+              start: 'top top',
+              end: () => `+=${getDist() + 300}`,
+              pin: true,
+              scrub: 0.7,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                if (hProgress) hProgress.style.transform = `scaleX(${Math.max(0.12, self.progress)})`;
+                const idx = Math.min(4, Math.floor(self.progress * 4) + 1);
+                if (hCounter) hCounter.textContent = `0${idx} / 04 · SCROLL →`;
+              }
+            }
+          });
+        }
+      }
+
+      // =========================================
+      // 5. CONTEXTUAL MAGNETIC CURSOR
+      // =========================================
+      const ring = document.getElementById('cursor-ring');
+      if (ring && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
+        let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        let rx = cx, ry = cy;
+        window.addEventListener('pointermove', (e) => { cx = e.clientX; cy = e.clientY; }, { passive: true });
+        function cursorLoop() {
+          rx += (cx - rx) * 0.16;
+          ry += (cy - ry) * 0.16;
+          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(cursorLoop);
+        }
+        requestAnimationFrame(cursorLoop);
+
+        document.querySelectorAll('[data-cursor]').forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            ring.textContent = el.getAttribute('data-cursor');
+            ring.classList.add('labeled');
+          });
+          el.addEventListener('mouseleave', () => {
+            ring.textContent = '';
+            ring.classList.remove('labeled');
+          });
+        });
+      }
+
+      // =========================================
+      // 6. SCROLL-SCRUBBED KINETIC MANIFESTO
+      // =========================================
+      const mEl = document.getElementById('manifesto-copy');
       if (mEl) {
         const accents = new Set(['sistema', 'IA', 'psicología', 'facturación', 'real.']);
         const words = mEl.textContent.trim().split(/\s+/);
-        mEl.innerHTML = words.map((w) => {
-          const cls = accents.has(w) ? 'm-word accent' : 'm-word';
-          return `<span class="${cls}">${w}</span>`;
-        }).join(' ');
-        const spans = mEl.querySelectorAll('.m-word');
-
-        function updateManifesto() {
+        mEl.innerHTML = words.map((w) => `<span class="m-w${accents.has(w) ? ' acc' : ''}">${w}</span>`).join(' ');
+        const spans = mEl.querySelectorAll('.m-w');
+        function paintManifesto() {
           if (reduced) { spans.forEach((s) => s.classList.add('lit')); return; }
-          const rect = mEl.getBoundingClientRect();
+          const r = mEl.getBoundingClientRect();
           const vh = window.innerHeight;
-          const p = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (vh * 0.55 + rect.height * 0.5)));
-          const litCount = Math.floor(p * spans.length);
-          spans.forEach((s, i) => s.classList.toggle('lit', i <= litCount));
+          const p = Math.min(1, Math.max(0, (vh * 0.82 - r.top) / (vh * 0.52 + r.height * 0.5)));
+          const n = Math.floor(p * spans.length);
+          spans.forEach((s, i) => s.classList.toggle('lit', i <= n));
         }
-        window.addEventListener('scroll', updateManifesto, { passive: true });
-        updateManifesto();
+        window.addEventListener('scroll', paintManifesto, { passive: true });
+        paintManifesto();
       }
 
-      // 4. Interactive AI vs Traditional Pipeline Simulator
-      const simData = {
-        ai: {
-          time: '-70%', hooks: '40+ / mes', cycle: '72 horas', rev: '$500M COP',
-          rows: [
-            ['01. AGENTES LLM (CLAUDE + GEMINI)', 'GUIONES EN MINUTOS', true],
-            ['02. GENERATIVE MEDIA (SD + LORAS + HEYGEN)', 'PRODUCCIÓN SINTÉTICA', false],
-            ['03. ARQUITECTURA DE HOOKS 0–3s', 'CPA A LA BAJA', true],
-            ['04. FINISHING PRO (PREMIERE + AE + FIGMA)', 'ESTÁNDAR COMERCIAL', false]
-          ]
+      // =========================================
+      // 7. INTERACTIVE CASE ARCHIVE STAGE
+      // =========================================
+      const cases = [
+        {
+          role: 'Creative Operations Lead · Colombia & Perú',
+          desc: 'Dirección de estrategia creativa regional e implementación de flujos con agentes de IA para reducir tiempos de iteración en un 70% manteniendo consistencia de marca.',
+          chips: ['Escalabilidad', 'Agentes IA', 'Colombia & Perú'],
+          url: 'https://vimeo.com/1197877137'
         },
-        trad: {
-          time: 'Base 100%', hooks: '6–8 / mes', cycle: '2–3 semanas', rev: 'Tope operativo',
-          rows: [
-            ['01. GUIONIZACIÓN MANUAL SIN DATOS', 'CUELLO DE BOTELLA', false],
-            ['02. RODAJE TRADICIONAL COSTOSO', 'BAJA ITERACIÓN', false],
-            ['03. SIN TESTEO SISTEMÁTICO DE HOOKS', 'CPA INESTABLE', false],
-            ['04. ENTREGAS LENTAS POR EQUIPO', 'ESCALA LIMITADA', false]
-          ]
+        {
+          role: 'Senior Performance Creator · Direct Response',
+          desc: 'Diseño y testeo continuo de hooks de venta directa que redujeron sistemáticamente el CPA y sostuvieron operaciones comerciales de $500M COP mensuales.',
+          chips: ['Performance', 'ROAS', '$500M COP/mes'],
+          url: 'https://vimeo.com/1197871468'
+        },
+        {
+          role: 'Content Consultant · Constructoras & Hotelería',
+          desc: 'Dirección creativa High-Ticket traduciendo proyectos arquitectónicos y hoteleros complejos en activos audiovisuales de alta conversión.',
+          chips: ['Luxury', 'Bienes Raíces', 'Dirección de Arte'],
+          url: 'https://vimeo.com/1186781287'
+        },
+        {
+          role: 'E-Commerce Creative Strategist · Conversión',
+          desc: 'Arquitectura audiovisual enfocada en retención y conversión para comercio electrónico, combinando estética editorial con ángulos de respuesta directa.',
+          chips: ['E-Commerce', 'Conversión', 'Hooks 0–3s'],
+          url: 'https://vimeo.com/1197871350'
         }
-      };
+      ];
 
-      const simTabs = document.querySelectorAll('.sim-tab');
-      simTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const mode = tab.getAttribute('data-mode');
-          const d = simData[mode];
-          if (!d) return;
-          simTabs.forEach((t) => {
-            const active = t === tab;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          document.getElementById('sim-time').textContent = d.time;
-          document.getElementById('sim-hooks').textContent = d.hooks;
-          document.getElementById('sim-cycle').textContent = d.cycle;
-          document.getElementById('sim-rev').textContent = d.rev;
-          document.getElementById('sim-stack').innerHTML = d.rows
-            .map(([l, r, lit]) => `<div class="sim-row${lit ? ' lit' : ''}"><span>${l}</span><span>${r}</span></div>`)
-            .join('');
+      const rows = document.querySelectorAll('.archive-row');
+      const imgs = document.querySelectorAll('.stage-img');
+      function selectCase(idx) {
+        const c = cases[idx];
+        if (!c) return;
+        rows.forEach((r, i) => {
+          r.classList.toggle('active', i === idx);
+          r.setAttribute('aria-selected', String(i === idx));
         });
+        imgs.forEach((im, i) => im.classList.toggle('active', i === idx));
+        document.getElementById('case-role').textContent = c.role;
+        document.getElementById('case-desc').textContent = c.desc;
+        document.getElementById('case-chips').innerHTML = c.chips.map((t) => `<span class="chip">${t}</span>`).join('');
+        document.getElementById('case-link').href = c.url;
+      }
+      rows.forEach((row, idx) => {
+        row.addEventListener('mouseenter', () => selectCase(idx));
+        row.addEventListener('click', () => selectCase(idx));
       });
 
-      // 5. Vimeo Screening Room Switcher
-      const frame = document.getElementById('reel-frame');
-      const titleEl = document.getElementById('reel-title');
-      const rackItems = document.querySelectorAll('.rack-item');
-      rackItems.forEach((btn) => {
+      // =========================================
+      // 8. LIVE INTERACTIVE AI ROI SIMULATOR
+      // =========================================
+      const inSpend = document.getElementById('in-spend');
+      const inCreatives = document.getElementById('in-creatives');
+      function recalc() {
+        const spend = Number(inSpend.value);
+        const creatives = Number(inCreatives.value);
+        const hooks = Math.round(creatives * 4.5);
+        const hours = Math.round(creatives * 10.5);
+        const cpaDrop = Math.min(42, Math.round(24 + (creatives / 60) * 18));
+        const saved = Math.round(spend * (cpaDrop / 100));
+
+        document.getElementById('val-spend').textContent = `$${spend.toLocaleString('en-US')}`;
+        document.getElementById('val-creatives').textContent = `${creatives} piezas`;
+        document.getElementById('out-hooks').textContent = `${hooks} / mes`;
+        document.getElementById('out-hours').textContent = `${hours} hrs`;
+        document.getElementById('out-cpa').textContent = `-${cpaDrop}% CPA`;
+        document.getElementById('out-saved').textContent = `$${saved.toLocaleString('en-US')} / mes`;
+      }
+      inSpend.addEventListener('input', recalc);
+      inCreatives.addEventListener('input', recalc);
+      recalc();
+
+      // =========================================
+      // 9. SCREENING ROOM + SHOWREEL MODAL + COPY EMAIL + DRAWER
+      // =========================================
+      const reelFrame = document.getElementById('reel-frame');
+      const reelTitle = document.getElementById('reel-title');
+      const rackBtns = document.querySelectorAll('.rack-btn');
+      rackBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const url = btn.getAttribute('data-url');
           const title = btn.getAttribute('data-title');
           if (!url || btn.classList.contains('active')) return;
-          rackItems.forEach((b) => {
-            b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
-          });
+          rackBtns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
           btn.classList.add('active');
           btn.setAttribute('aria-selected', 'true');
-          frame.classList.add('switching');
+          reelFrame.classList.add('switching');
           setTimeout(() => {
-            frame.src = url;
-            titleEl.textContent = title;
-            setTimeout(() => frame.classList.remove('switching'), 160);
+            reelFrame.src = url;
+            reelTitle.textContent = title;
+            setTimeout(() => reelFrame.classList.remove('switching'), 160);
           }, 160);
         });
       });
 
-      // 6. Mobile Drawer
+      const modal = document.getElementById('reel-modal');
+      const modalIframe = document.getElementById('modal-iframe');
+      function setModal(open) {
+        modal.classList.toggle('open', open);
+        modal.setAttribute('aria-hidden', String(!open));
+        modalIframe.src = open ? 'https://player.vimeo.com/video/1186771867?autoplay=1' : '';
+      }
+      document.getElementById('open-reel-modal')?.addEventListener('click', () => setModal(true));
+      document.getElementById('close-reel-modal')?.addEventListener('click', () => setModal(false));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) setModal(false); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setModal(false); });
+
+      const copyBtn = document.getElementById('copy-email');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('eduardoj-7@hotmail.com');
+          copyBtn.textContent = '✓ Email copiado al portapapeles';
+          setTimeout(() => { copyBtn.textContent = 'eduardoj-7@hotmail.com'; }, 2200);
+        } catch {
+          window.location.href = 'mailto:eduardoj-7@hotmail.com';
+        }
+      });
+
       const drawer = document.getElementById('drawer');
-      const setDrawer = (open) => {
-        drawer.classList.toggle('open', open);
-        drawer.setAttribute('aria-hidden', String(!open));
-      };
-      document.getElementById('menu-open')?.addEventListener('click', () => setDrawer(true));
-      document.getElementById('menu-close')?.addEventListener('click', () => setDrawer(false));
+      const setDrawer = (o) => { drawer.classList.toggle('open', o); drawer.setAttribute('aria-hidden', String(!o)); };
+      document.getElementById('burger')?.addEventListener('click', () => setDrawer(true));
+      document.getElementById('drawer-x')?.addEventListener('click', () => setDrawer(false));
       document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
-    })();
+    });
   </script>
 </body>
 </html>
