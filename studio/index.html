@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d0d0c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23c8ff2e%27/%3E%3C/svg%3E">
+<title>Eduardo Mendoza — Contenido con IA que vende</title>
+<meta name="description" content="Videos y sistemas de contenido con IA para marcas que quieren ventas, no likes. Eduardo Mendoza, Creative Operations & AI Growth Lead.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f1ea; --ink:#0d0d0c; --lime:#c8ff2e; --violet:#5b3cff; --mute:#5f5d57; --line:#0d0d0c22;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{max-width:100vw;font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.45}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.mono{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+
+/* NAV */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;background:#f3f1eacc;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+nav .logo{font-weight:800;letter-spacing:-.02em}
+nav .links{display:flex;gap:22px;font-size:.9rem;font-weight:600}
+nav .links a:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-3px);background:var(--violet)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:var(--ink);color:var(--lime)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+nav .btn{padding:10px 18px;font-size:.9rem}
+@media(max-width:760px){nav .links{display:none}}
+
+/* HERO */
+.hero{min-height:100svh;padding:130px 0 60px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.aud{align-self:flex-start;display:inline-flex;padding:5px;background:#fff;border:1px solid var(--line);border-radius:999px;margin-bottom:26px}
+.aud button{border:0;background:none;padding:9px 18px;border-radius:999px;font:600 .88rem 'Bricolage Grotesque';cursor:pointer;color:var(--mute);transition:.25s}
+.aud button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+h1{font-size:clamp(2.8rem,8.4vw,8rem);line-height:.92;letter-spacing:-.045em;font-weight:800;max-width:15ch}
+h1 em{font-style:normal;background:var(--lime);padding:0 .12em;border-radius:.14em;display:inline-block;transform:rotate(-1.5deg)}
+.hero-sub{margin-top:28px;font-size:clamp(1.05rem,1.6vw,1.35rem);max-width:56ch;color:#2a2a28}
+.hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.hero-meta div{background:var(--paper);padding:20px 22px}
+.hero-meta b{display:block;font-size:clamp(1.5rem,5.6vw,2.1rem);letter-spacing:-.04em;line-height:1}
+.hero-meta span{color:var(--mute);font-size:.85rem}
+.blob{position:absolute;right:-6vw;top:14vh;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--lime),#9be000 55%,transparent 70%);filter:blur(2px);opacity:.9;z-index:-1;animation:float 9s ease-in-out infinite}
+.blob.two{right:auto;left:-10vw;top:auto;bottom:-8vh;width:30vw;background:radial-gradient(circle at 40% 40%,#b9a9ff,var(--violet) 60%,transparent 72%);opacity:.5;animation-delay:-4s}
+@keyframes float{50%{transform:translate(-20px,24px) scale(1.05)}}
+@media(max-width:760px){.blob{opacity:.45;width:80vw;top:20vh}}
+
+/* MARQUEE */
+.marq{background:var(--ink);color:var(--lime);padding:16px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:30px -2vw}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font-weight:800;font-size:1.6rem;letter-spacing:-.02em}
+.marq span{margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.kick{color:var(--violet);margin-bottom:14px;display:block}
+h2{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.04em;font-weight:800;max-width:18ch}
+.lead{margin-top:18px;color:var(--mute);max-width:58ch;font-size:1.1rem}
+
+/* FINDER */
+.finder{background:var(--ink);color:var(--paper);border-radius:34px;padding:clamp(26px,5vw,60px);position:relative;overflow:hidden}
+.finder h2{color:var(--paper)}
+.finder .kick{color:var(--lime)}
+.q{margin-top:34px}
+.q p{font-weight:700;font-size:1.2rem;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{background:transparent;color:var(--paper);border:1.5px solid #f3f1ea55;padding:12px 20px;border-radius:999px;font:600 .98rem 'Bricolage Grotesque';cursor:pointer;transition:.2s}
+.opts button:hover{border-color:var(--lime)}
+.opts button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.result{margin-top:38px;padding:28px;border-radius:var(--r);background:#f3f1ea12;border:1px dashed #f3f1ea44;min-height:150px}
+.result h3{font-size:1.8rem;letter-spacing:-.03em;color:var(--lime)}
+.result p{margin:8px 0 18px;color:#d7d4cb;max-width:60ch}
+
+/* SERVICES */
+.svc-grid{margin-top:50px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.svc{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;position:relative;transform-style:preserve-3d}
+.svc:hover{transform:translateY(-8px);box-shadow:0 24px 50px -24px #0d0d0c55}
+.svc.big{grid-column:span 8;background:var(--lime)}
+.svc .num{font-family:'DM Mono';font-size:.8rem;color:var(--mute)}
+.svc.big .num{color:#0d0d0caa}
+.svc h3{font-size:1.7rem;letter-spacing:-.03em;line-height:1.05}
+.svc ul{list-style:none;display:grid;gap:6px;font-size:.96rem}
+.svc li::before{content:"→ ";font-weight:800}
+.svc .goal{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
+.svc.big .goal{border-color:#0d0d0c33}
+.svc .go{align-self:flex-start;font-weight:700;border-bottom:2px solid currentColor}
+.svc.hl{outline:3px solid var(--violet);outline-offset:4px}
+@media(max-width:900px){.svc,.svc.big{grid-column:span 12}}
+
+/* RESULTS */
+.results{background:var(--lime);border-radius:34px;padding:clamp(26px,5vw,64px)}
+.res-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.res{background:var(--paper);border-radius:var(--r);padding:28px;border:1px solid var(--ink)}
+.res b{font-size:clamp(2.6rem,5vw,4.4rem);letter-spacing:-.05em;line-height:1;display:block}
+.res p{margin-top:10px;font-weight:600}
+.res small{display:block;margin-top:6px;color:var(--mute)}
+@media(max-width:800px){.res-grid{grid-template-columns:1fr}}
+
+/* CASES */
+.cases{margin-top:46px;display:grid;gap:20px}
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.case:nth-child(even){direction:rtl}.case:nth-child(even)>*{direction:ltr}
+.case:hover{transform:scale(1.012)}
+.case .img{position:relative;overflow:hidden;min-height:300px;background:#ddd}
+.case .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.case:hover .img img{transform:scale(1.07)}
+.case .txt{padding:clamp(24px,4vw,46px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.case h3{font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.035em;line-height:1}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:.78rem;font-weight:700;margin-right:6px}
+.case dl{display:grid;gap:8px;margin-top:6px;font-size:.96rem}
+.case dt{font-family:'DM Mono';font-size:.7rem;text-transform:uppercase;color:var(--violet)}
+@media(max-width:820px){.case,.case:nth-child(even){grid-template-columns:1fr;direction:ltr}}
+
+/* PROCESS */
+.steps{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:18px;counter-increment:s}
+.step::before{content:"0" counter(s);font-family:'DM Mono';color:var(--violet)}
+.step h3{font-size:1.4rem;margin:6px 0;letter-spacing:-.02em}
+.step p{color:var(--mute);font-size:.96rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.9rem}
+.badge-card{background:var(--ink);color:var(--paper);border-radius:28px;padding:32px;display:grid;gap:14px}
+.badge-card b{font-size:1.6rem;letter-spacing:-.03em}
+.badge-card .row{display:flex;justify-content:space-between;border-bottom:1px solid #f3f1ea22;padding-bottom:10px;gap:12px}
+.badge-card .row span:first-child{color:#aaa79d}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-size:1.6rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--mute);max-width:68ch}
+
+/* CTA */
+.cta{background:var(--violet);color:#fff;border-radius:34px;padding:clamp(34px,7vw,90px);text-align:center;position:relative;overflow:hidden}
+.cta h2{margin:0 auto;color:#fff;max-width:14ch}
+.cta p{margin:18px auto 30px;max-width:48ch;color:#e5deff}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.9rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.blob,.marq div{animation:none}}
+.sticky-wa{position:fixed;right:16px;bottom:16px;z-index:60}
+@media(min-width:900px){.sticky-wa{display:none}}
+.sticky-wa .btn{box-shadow:0 14px 30px -10px #0008}
+</style>
+</head>
+<body>
+<div class="blob" aria-hidden="true"></div><div class="blob two" aria-hidden="true"></div>
+
+<nav aria-label="Principal">
+  <a class="logo" href="#top">Eduardo<span style="color:var(--violet)">.</span>M</a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#resultados">Resultados</a><a href="#casos">Casos</a><a href="#proceso">Proceso</a></div>
+  <a class="btn lime" id="nav-wa" href="#" target="_blank" rel="noopener">Cotizar →</a>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="aud" role="group" aria-label="Soy...">
+    <button data-aud="cliente" aria-pressed="true">Soy una marca / negocio</button>
+    <button data-aud="reclutador" aria-pressed="false">Soy reclutador</button>
+  </div>
+  <h1 id="h1">Videos con IA que <em>venden</em>, no que decoran.</h1>
+  <p class="hero-sub" id="hsub">Creo el contenido, los anuncios y el sistema detrás para que tu marca venda más con menos costo por pieza. Cada entrega se mide en resultados, no en likes.</p>
+  <div class="hero-cta">
+    <a class="btn lime" id="hero-wa" href="#" target="_blank" rel="noopener">Hablemos por WhatsApp →</a>
+    <a class="btn ghost" id="hero-sec" href="#finder">¿Qué servicio necesito?</a>
+  </div>
+  <div class="hero-meta">
+    <div><b data-count="500" data-pre="$" data-suf="M">$0</b><span>COP/mes en ventas sostenidas (caso Motomellos)</span></div>
+    <div><b data-count="70" data-pre="−" data-suf="%">0</b><span>tiempo de iteración creativa (Triadlab)</span></div>
+    <div><b data-count="2" data-suf=" países">0</b><span>Equipos en Colombia y Perú</span></div>
+    <div><b data-count="4" data-suf=" verticales">0</b><span>Moda, motos, inmobiliario, IA</span></div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="finder" class="wrap">
+  <div class="finder rv">
+    <span class="kick mono">Encuentra tu servicio en 3 clics</span>
+    <h2>Dime qué necesitas. Te digo qué hago.</h2>
+    <div class="q"><p>1. ¿Cuál es tu meta principal?</p>
+      <div class="opts" data-q="goal">
+        <button data-v="ventas">Vender más</button><button data-v="marca">Verme profesional</button><button data-v="escala">Producir más rápido</button><button data-v="inmueble">Vender propiedades</button>
+      </div></div>
+    <div class="q"><p>2. ¿Qué tienes hoy?</p>
+      <div class="opts" data-q="have">
+        <button data-v="nada">Casi nada de contenido</button><button data-v="algo">Publico, pero sin resultados</button><button data-v="equipo">Tengo equipo creativo</button>
+      </div></div>
+    <div class="q"><p>3. ¿Para cuándo lo necesitas?</p>
+      <div class="opts" data-q="when">
+        <button data-v="ya">Esta semana</button><button data-v="mes">Este mes</button><button data-v="continuo">Mensual continuo</button>
+      </div></div>
+    <div class="result" id="result" aria-live="polite"><h3>Elige las 3 opciones</h3><p>Aquí aparece la recomendación con el siguiente paso.</p></div>
+  </div>
+</section>
+
+<section id="servicios" class="wrap">
+  <span class="kick mono">Servicios</span>
+  <h2 class="rv">Cinco formas de convertir contenido en ventas.</h2>
+  <p class="lead rv">Cada servicio tiene un objetivo claro. Si no sabes cuál elegir, usa el buscador de arriba o escríbeme.</p>
+  <div class="svc-grid">
+    <article class="svc big rv" data-s="ventas">
+      <span class="num">01 · MÁS VENDIDO</span><h3>Videos de venta con IA (ads y UGC)</h3>
+      <ul><li>Guiones basados en objeciones reales del cliente</li><li>Video sintético, avatares y voz clonada con HeyGen</li><li>Varias versiones para probar cuál vende más</li></ul>
+      <div class="goal">Resultado: más ventas por cada peso invertido en pauta.</div>
+      <a class="go" href="#" data-wa="Quiero videos de venta con IA">Cotizar este servicio</a>
+    </article>
+    <article class="svc rv" data-s="marca">
+      <span class="num">02</span><h3>Contenido mensual para marca</h3>
+      <ul><li>Reels y videos cortos cada semana</li><li>Línea visual propia</li><li>Calendario y guiones incluidos</li></ul>
+      <div class="goal">Resultado: presencia constante y de nivel premium.</div>
+      <a class="go" href="#" data-wa="Quiero contenido mensual para mi marca">Cotizar este servicio</a>
+    </article>
+    <article class="svc rv" data-s="inmueble">
+      <span class="num">03</span><h3>Video inmobiliario y lujo</h3>
+      <ul><li>Recorridos y piezas cinemáticas</li><li>Visuales generados con IA para proyectos sobre planos</li><li>Formatos para redes y portales</li></ul>
+      <div class="goal">Resultado: más contactos calificados por proyecto.</div>
+      <a class="go" href="#" data-wa="Quiero video inmobiliario">Cotizar este servicio</a>
+    </article>
+    <article class="svc rv" data-s="escala">
+      <span class="num">04</span><h3>Sistema de producción con IA</h3>
+      <ul><li>Flujos con Claude y Gemini para tu equipo</li><li>Plantillas y procesos que se repiten</li><li>Capacitación y acompañamiento</li></ul>
+      <div class="goal">Resultado: hasta −70% en tiempo de iteración.</div>
+      <a class="go" href="#" data-wa="Quiero un sistema de producción con IA para mi equipo">Cotizar este servicio</a>
+    </article>
+    <article class="svc rv" data-s="equipo">
+      <span class="num">05</span><h3>Dirección creativa de equipos</h3>
+      <ul><li>Liderazgo de editores, diseñadores y creadores</li><li>Control de calidad y métricas</li><li>Experiencia con equipos en Colombia y Perú</li></ul>
+      <div class="goal">Resultado: un equipo que entrega más y mejor.</div>
+      <a class="go" href="#" data-wa="Quiero dirección creativa para mi equipo">Cotizar este servicio</a>
+    </article>
+  </div>
+</section>
+
+<section id="resultados" class="wrap">
+  <div class="results rv">
+    <span class="kick mono" style="color:var(--ink)">Resultados reales</span>
+    <h2>Lo que importa: lo que pasó después del video.</h2>
+    <div class="res-grid">
+      <div class="res"><b data-count="500" data-pre="$" data-suf="M">$0</b><p>COP mensuales en ventas</p><small>Motomellos · ecommerce de motos</small></div>
+      <div class="res"><b data-count="70" data-pre="−" data-suf="%">0</b><p>Tiempo de iteración creativa</p><small>Triadlab · operaciones con IA</small></div>
+      <div class="res"><b data-count="2" data-suf="">0</b><p>Países con equipos dirigidos</p><small>Colombia y Perú</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="casos" class="wrap">
+  <span class="kick mono">Casos</span>
+  <h2 class="rv">Cuatro industrias. Un mismo objetivo: vender.</h2>
+  <div class="cases">
+    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/motomellos.jpg" alt="Campaña de motos Motomellos"></div>
+      <div class="txt"><div><span class="tag">Ecommerce</span><span class="tag">Pauta</span></div><h3>Motomellos</h3>
+      <dl><dt>Reto</dt><dd>Escalar ventas con creativos que se desgastan rápido.</dd><dt>Qué hice</dt><dd>Sistema de producción y renovación constante de anuncios.</dd><dt>Resultado</dt><dd><b>$500M COP/mes</b> sostenidos.</dd></dl>
+      <a class="go" style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197871468" target="_blank" rel="noopener">Ver video ↗</a></div></article>
+    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/triadlab.jpg" alt="Operaciones creativas con IA Triadlab"></div>
+      <div class="txt"><div><span class="tag">IA</span><span class="tag">Operaciones</span></div><h3>Triadlab</h3>
+      <dl><dt>Reto</dt><dd>Iterar creativos más rápido sin perder calidad.</dd><dt>Qué hice</dt><dd>Flujos con Claude y Gemini para guiones y variantes.</dd><dt>Resultado</dt><dd><b>−70%</b> en tiempo de iteración.</dd></dl>
+      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197877137" target="_blank" rel="noopener">Ver video ↗</a></div></article>
+    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/realestate.jpg" alt="Video inmobiliario de lujo"></div>
+      <div class="txt"><div><span class="tag">Inmobiliario</span><span class="tag">Lujo</span></div><h3>Bienes Raíces &amp; Luxury</h3>
+      <dl><dt>Reto</dt><dd>Hacer sentir el proyecto antes de que exista.</dd><dt>Qué hice</dt><dd>Piezas cinemáticas con IA y finishing de estudio.</dd><dt>Resultado</dt><dd>Contenido de nivel premium para captar compradores.</dd></dl>
+      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1186781287" target="_blank" rel="noopener">Ver video ↗</a></div></article>
+    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/antopijamas.jpg" alt="Contenido editorial de moda Antopijamas"></div>
+      <div class="txt"><div><span class="tag">Moda</span><span class="tag">Editorial</span></div><h3>Antopijamas</h3>
+      <dl><dt>Reto</dt><dd>Una marca de pijamas con identidad propia en redes.</dd><dt>Qué hice</dt><dd>Dirección de arte y contenido editorial en video.</dd><dt>Resultado</dt><dd>Imagen de marca consistente y reconocible.</dd></dl>
+      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197871350" target="_blank" rel="noopener">Ver video ↗</a></div></article>
+  </div>
+  <p style="margin-top:20px"><a class="btn ghost" href="https://vimeo.com/user224408964" target="_blank" rel="noopener">Ver todo el portafolio en Vimeo ↗</a></p>
+</section>
+
+<section id="proceso" class="wrap">
+  <span class="kick mono">Proceso</span>
+  <h2 class="rv">Simple, claro y sin sorpresas.</h2>
+  <div class="steps">
+    <div class="step rv"><h3>Brief</h3><p>Una charla para entender tu producto, tu cliente y tu meta de ventas.</p></div>
+    <div class="step rv"><h3>Estrategia</h3><p>Ángulos de venta, guiones y formato según donde vas a publicar.</p></div>
+    <div class="step rv"><h3>Producción</h3><p>IA + edición profesional. Varias versiones para probar.</p></div>
+    <div class="step rv"><h3>Medir y mejorar</h3><p>Miramos qué funcionó, descartamos lo que no y repetimos.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="about">
+    <div class="rv"><span class="kick mono">Quién está detrás</span><h2>Estratega y creativo en el mismo cerebro.</h2>
+    <p class="lead">Soy Eduardo Mendoza. Combino psicología de venta, producción con IA y dirección creativa para entregar contenido que se paga solo.</p>
+    <div class="tools"><span>Claude</span><span>Gemini</span><span>Stable Diffusion</span><span>LoRAs</span><span>HeyGen</span><span>Premiere</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>Figma</span></div></div>
+    <div class="badge-card rv"><b>Eduardo Mendoza</b>
+      <div class="row"><span>Rol</span><span>Creative Ops &amp; AI Growth Lead</span></div>
+      <div class="row"><span>Equipos</span><span>Colombia y Perú</span></div>
+      <div class="row"><span>Base</span><span>Melgar, Colombia</span></div>
+      <div class="row"><span>Trabajo</span><span>Remoto o presencial</span></div>
+      <a class="btn lime" href="../assets/Eduardo-Mendoza-CV-2026.pdf" download>Descargar CV (PDF)</a></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <span class="kick mono">Preguntas frecuentes</span>
+  <h2 class="rv" style="margin-bottom:30px">Antes de escribirme.</h2>
+  <details><summary>¿Cuánto cuesta?</summary><p>Depende del servicio y del volumen. Te envío una cotización clara después de una charla corta por WhatsApp.</p></details>
+  <details><summary>¿Los videos hechos con IA se ven artificiales?</summary><p>No cuando hay dirección creativa y finishing de estudio. Uso IA para velocidad y edición profesional para la calidad.</p></details>
+  <details><summary>¿Trabajas con negocios locales?</summary><p>Sí. Estoy en Melgar y puedo reunirme en persona; también trabajo remoto con marcas de todo el país.</p></details>
+  <details><summary>¿Puedes liderar o capacitar a mi equipo?</summary><p>Sí. He dirigido equipos creativos en Colombia y Perú y diseño flujos con IA para que tu equipo produzca más.</p></details>
+</section>
+
+<section class="wrap" style="padding-top:20px">
+  <div class="cta rv">
+    <h2 id="cta-h">Hagamos que tu contenido venda.</h2>
+    <p id="cta-p">Cuéntame tu negocio y tu meta. Te respondo con una propuesta clara.</p>
+    <div class="row"><a class="btn lime" id="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="mailto:eduardoj-7@hotmail.com">eduardoj-7@hotmail.com</a></div>
+  </div>
+  <footer><span>© 2026 Eduardo Mendoza · Melgar, Colombia</span><a href="../">Ver versión A (cinemática) →</a></footer>
+</section>
+
+<div class="sticky-wa"><a class="btn lime" id="sticky" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+(function(){
+  const WA='573148641874';
+  const wa=(t)=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  let msg='Hola Eduardo, vi tu portafolio y quiero cotizar contenido con IA.';
+  const setLinks=()=>{['nav-wa','hero-wa','cta-wa','sticky'].forEach(id=>document.getElementById(id).href=wa(msg));};
+  setLinks();
+  document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('Hola Eduardo, '+a.dataset.wa+'.');a.target='_blank';a.rel='noopener'});
+
+  // marquee
+  const words=['VIDEO DE VENTA','UGC CON IA','REELS','INMOBILIARIO','ADS QUE CONVIERTEN','CREATIVE OPS','AVATARES','VOZ CLONADA'];
+  const mq=document.getElementById('mq');const row=words.map(w=>`<span>${w}</span><span>✺</span>`).join('');mq.innerHTML=row+row;
+
+  // audience switch
+  const copy={
+    cliente:{h1:'Videos con IA que <em>venden</em>, no que decoran.',sub:'Creo el contenido, los anuncios y el sistema detrás para que tu marca venda más con menos costo por pieza. Cada entrega se mide en resultados, no en likes.',cta:'Hablemos por WhatsApp →',sec:'¿Qué servicio necesito?',secHref:'#finder',ctah:'Hagamos que tu contenido venda.',ctap:'Cuéntame tu negocio y tu meta. Te respondo con una propuesta clara.',msg:'Hola Eduardo, vi tu portafolio y quiero cotizar contenido con IA.'},
+    reclutador:{h1:'Líder creativo que <em>escala</em> con IA y mide ventas.',sub:'Creative Operations & AI Growth Lead. Equipos en Colombia y Perú, $500M COP/mes sostenidos en ecommerce y −70% en tiempo de iteración. Disponible para roles de liderazgo creativo y growth.',cta:'Escribirme por WhatsApp →',sec:'Descargar CV (PDF)',secHref:'../assets/Eduardo-Mendoza-CV-2026.pdf',ctah:'Hablemos de tu equipo.',ctap:'Si buscas a alguien que una creatividad, IA y resultados comerciales, escríbeme o descarga mi CV.',msg:'Hola Eduardo, te escribo por una oportunidad laboral. Vi tu portafolio.'}
+  };
+  const apply=(k)=>{const c=copy[k];
+    document.getElementById('h1').innerHTML=c.h1;document.getElementById('hsub').textContent=c.sub;
+    document.getElementById('hero-wa').textContent=c.cta;
+    const s=document.getElementById('hero-sec');s.textContent=c.sec;s.href=c.secHref;if(k==='reclutador'){s.setAttribute('download','')}else{s.removeAttribute('download')}
+    document.getElementById('cta-h').textContent=c.ctah;document.getElementById('cta-p').textContent=c.ctap;
+    msg=c.msg;setLinks();
+    document.querySelectorAll('.aud button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aud===k));
+    try{localStorage.setItem('aud',k)}catch(e){}
+  };
+  document.querySelectorAll('.aud button').forEach(b=>b.onclick=()=>apply(b.dataset.aud));
+  const q=new URLSearchParams(location.search).get('para');
+  if(q==='reclutador'||q==='cliente')apply(q);
+
+  // finder
+  const sel={};
+  const recs={
+    ventas:{t:'Videos de venta con IA (ads y UGC)',d:'Guiones basados en objeciones, video sintético y varias versiones para probar cuál vende más.',s:'ventas'},
+    marca:{t:'Contenido mensual para marca',d:'Reels y videos cortos cada semana con una línea visual propia.',s:'marca'},
+    escala:{t:'Sistema de producción con IA',d:'Flujos con Claude y Gemini para que tu equipo produzca más rápido.',s:'escala'},
+    inmueble:{t:'Video inmobiliario y lujo',d:'Piezas cinemáticas y visuales con IA para captar compradores.',s:'inmueble'}
+  };
+  const whenTxt={ya:'esta semana',mes:'este mes',continuo:'de forma mensual continua'};
+  const haveTxt={nada:'casi sin contenido',algo:'publicando sin resultados',equipo:'con equipo creativo propio'};
+  document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel[g.dataset.q]=b.dataset.v;render();
+  }));
+  function render(){
+    if(!(sel.goal&&sel.have&&sel.when))return;
+    let key=sel.goal;if(sel.have==='equipo'&&key!=='inmueble')key='escala';
+    const r=recs[key];
+    const m=`Hola Eduardo, me interesa: ${r.t}. Estoy ${haveTxt[sel.have]} y lo necesito ${whenTxt[sel.when]}.`;
+    document.getElementById('result').innerHTML=`<h3>${r.t}</h3><p>${r.d} Lo necesitas ${whenTxt[sel.when]} y estás ${haveTxt[sel.have]}: es el mejor punto de partida.</p><a class="btn lime" target="_blank" rel="noopener" href="${wa(m)}">Pedir cotización de esto →</a>`;
+    document.querySelectorAll('.svc').forEach(s=>s.classList.toggle('hl',s.dataset.s===r.s));
+  }
+
+  // reveal + counters
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const cnt=(el)=>{const n=+el.dataset.count,p=el.dataset.pre||'',s=el.dataset.suf||'',t0=performance.now();
+    const f=(t)=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io2=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io2.unobserve(e.target)}}),{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>io2.observe(el));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-count]').forEach(el=>el.textContent=(el.dataset.pre||'')+el.dataset.count+(el.dataset.suf||''));
+
+  // tilt on service cards (desktop)
+  if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.svc').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-8px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`});
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+})();
+</script>
+</body>
+</html>
