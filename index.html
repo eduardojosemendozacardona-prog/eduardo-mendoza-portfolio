@@ -2324,11 +2324,15 @@
         const sysT = document.querySelector('#sistema .sec-title');
         if (sysK) sysK.textContent = d.sysKicker;
         if (sysT) sysT.innerHTML = d.sysTitle;
-        document.querySelectorAll('.h-slide-tag').forEach((el, i) => { if (d.slideTags[i]) el.textContent = d.slideTags[i]; });
-        document.querySelectorAll('.h-slide h3').forEach((el, i) => { if (d.slideH3[i]) el.innerHTML = d.slideH3[i]; });
-        document.querySelectorAll('.h-slide p').forEach((el, i) => { if (d.slideP[i]) el.textContent = d.slideP[i]; });
-        document.querySelectorAll('.h-slide .chip-row').forEach((rowEl, i) => {
-          if (d.slideChips[i]) rowEl.innerHTML = d.slideChips[i].map((c) => `<span class="chip">${c}</span>`).join('');
+        document.querySelectorAll('#h-track > .h-slide').forEach((slide, i) => {
+          const tag = slide.querySelector('.h-slide-tag');
+          const h3 = slide.querySelector('h3');
+          const p = slide.querySelector('p');
+          const row = slide.querySelector('.chip-row');
+          if (tag && d.slideTags[i]) tag.textContent = d.slideTags[i];
+          if (h3 && d.slideH3[i]) h3.innerHTML = d.slideH3[i];
+          if (p && d.slideP[i]) p.textContent = d.slideP[i];
+          if (row && d.slideChips[i]) row.innerHTML = d.slideChips[i].map((c) => `<span class="chip">${c}</span>`).join('');
         });
 
         // Manifesto
