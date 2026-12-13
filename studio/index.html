@@ -6,6 +6,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d0d0c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23c8ff2e%27/%3E%3C/svg%3E">
 <title>Eduardo Mendoza — Contenido con IA que vende</title>
 <meta name="description" content="Videos y sistemas de contenido con IA para marcas que quieren ventas, no likes. Eduardo Mendoza, Creative Operations & AI Growth Lead.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://eduardojosemendozacardona-prog.github.io/eduardo-mendoza-portfolio/studio/">
+<meta property="og:title" content="Eduardo Mendoza — Videos con IA que venden">
+<meta property="og:description" content="Videos, anuncios y sistemas de contenido con IA. $500M COP/mes sostenidos en ecommerce, −70% en tiempo de iteración creativa.">
+<meta property="og:image" content="https://eduardojosemendozacardona-prog.github.io/eduardo-mendoza-portfolio/assets/motomellos.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Eduardo Mendoza","jobTitle":"Creative Operations & AI Growth Lead","email":"eduardoj-7@hotmail.com","address":{"@type":"PostalAddress","addressLocality":"Melgar","addressCountry":"CO"}}</script>
+<link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,7 +32,9 @@ img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 
 /* NAV */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;background:#f3f1eacc;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1000px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 20px;background:#f3f1ef2;background:rgba(243,241,234,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px -15px #0d0d0c33;overflow:hidden}
+nav .prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--lime))}
+nav .links a.active{color:var(--violet)}
 nav .logo{font-weight:800;letter-spacing:-.02em}
 nav .links{display:flex;gap:22px;font-size:.9rem;font-weight:600}
 nav .links a:hover{color:var(--violet)}
@@ -34,15 +44,21 @@ nav .links a:hover{color:var(--violet)}
 .btn.lime:hover{background:var(--ink);color:var(--lime)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-nav .btn{padding:10px 18px;font-size:.9rem}
-@media(max-width:760px){nav .links{display:none}}
+nav .btn{padding:10px 18px;font-size:.9rem;white-space:nowrap}
+@media(max-width:760px){nav{padding:6px 6px 6px 14px}nav .links{display:flex;overflow-x:auto;scrollbar-width:none;gap:14px;font-size:.78rem;max-width:36vw;white-space:nowrap}nav .links::-webkit-scrollbar{display:none}nav .btn{padding:9px 14px}}
 
 /* HERO */
-.hero{min-height:100svh;padding:130px 0 60px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.hero{min-height:100svh;padding:120px 0 60px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero-copy{display:flex;flex-direction:column}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
+.loc{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;font-size:.92rem;color:#2a2a28}
+.loc i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #c8ff2e55;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #c8ff2e00}}
 .aud{align-self:flex-start;display:inline-flex;padding:5px;background:#fff;border:1px solid var(--line);border-radius:999px;margin-bottom:26px}
-.aud button{border:0;background:none;padding:9px 18px;border-radius:999px;font:600 .88rem 'Bricolage Grotesque';cursor:pointer;color:var(--mute);transition:.25s}
+.aud button{white-space:nowrap;border:0;background:none;padding:9px 18px;border-radius:999px;font:600 .88rem 'Bricolage Grotesque';cursor:pointer;color:var(--mute);transition:.25s}
 .aud button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-h1{font-size:clamp(2.8rem,8.4vw,8rem);line-height:.92;letter-spacing:-.045em;font-weight:800;max-width:15ch}
+h1{font-size:clamp(2.6rem,6.6vw,6.4rem);line-height:.97;letter-spacing:-.04em;font-weight:800;max-width:14ch}
 h1 em{font-style:normal;background:var(--lime);padding:0 .12em;border-radius:.14em;display:inline-block;transform:rotate(-1.5deg)}
 .hero-sub{margin-top:28px;font-size:clamp(1.05rem,1.6vw,1.35rem);max-width:56ch;color:#2a2a28}
 .hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
@@ -50,20 +66,21 @@ h1 em{font-style:normal;background:var(--lime);padding:0 .12em;border-radius:.14
 .hero-meta div{background:var(--paper);padding:20px 22px}
 .hero-meta b{display:block;font-size:clamp(1.5rem,5.6vw,2.1rem);letter-spacing:-.04em;line-height:1}
 .hero-meta span{color:var(--mute);font-size:.85rem}
-.blob{position:absolute;right:-6vw;top:14vh;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--lime),#9be000 55%,transparent 70%);filter:blur(2px);opacity:.9;z-index:-1;animation:float 9s ease-in-out infinite}
+.blob{display:none;position:absolute;right:-6vw;top:14vh;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--lime),#9be000 55%,transparent 70%);filter:blur(2px);opacity:.9;z-index:-1;animation:float 9s ease-in-out infinite}
 .blob.two{right:auto;left:-10vw;top:auto;bottom:-8vh;width:30vw;background:radial-gradient(circle at 40% 40%,#b9a9ff,var(--violet) 60%,transparent 72%);opacity:.5;animation-delay:-4s}
 @keyframes float{50%{transform:translate(-20px,24px) scale(1.05)}}
-@media(max-width:760px){.blob{opacity:.45;width:80vw;top:20vh}}
+@media(max-width:480px){.aud{width:100%}.aud button{flex:1;padding:9px 8px;font-size:.78rem}}
 
 /* MARQUEE */
 .marq{background:var(--ink);color:var(--lime);padding:16px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:30px -2vw}
 .marq div{display:inline-block;animation:mq 28s linear infinite;font-weight:800;font-size:1.6rem;letter-spacing:-.02em}
 .marq span{margin:0 22px}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{to{transform:translateX(-25%)}}
 
-section{padding:110px 0}
+section{padding:clamp(60px,7vw,100px) 0;scroll-margin-top:96px}
+header[id]{scroll-margin-top:96px}
 .kick{color:var(--violet);margin-bottom:14px;display:block}
-h2{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.04em;font-weight:800;max-width:18ch}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:18ch}
 .lead{margin-top:18px;color:var(--mute);max-width:58ch;font-size:1.1rem}
 
 /* FINDER */
@@ -84,14 +101,16 @@ h2{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.04em;fo
 .svc-grid{margin-top:50px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .svc{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;position:relative;transform-style:preserve-3d}
 .svc:hover{transform:translateY(-8px);box-shadow:0 24px 50px -24px #0d0d0c55}
-.svc.big{grid-column:span 8;background:var(--lime)}
+.svc.big{grid-column:span 8;background:var(--ink);color:var(--paper)}
+.svc.big .num{color:var(--lime)!important}.svc.big h3{font-size:2.2rem}.svc.big .go{color:var(--lime)}.svc.big .goal{color:var(--lime)}
+@media(min-width:901px){.svc.big{display:grid;grid-template-columns:1.1fr .9fr;column-gap:28px;align-content:start}.svc.big>.num,.svc.big>h3{grid-column:1}.svc.big>ul{grid-column:2;grid-row:1/4;align-self:center;background:#f3f1ea12;padding:20px;border-radius:14px}.svc.big>.goal,.svc.big>.go{grid-column:1}}
 .svc .num{font-family:'DM Mono';font-size:.8rem;color:var(--mute)}
-.svc.big .num{color:#0d0d0caa}
+
 .svc h3{font-size:1.7rem;letter-spacing:-.03em;line-height:1.05}
 .svc ul{list-style:none;display:grid;gap:6px;font-size:.96rem}
 .svc li::before{content:"→ ";font-weight:800}
 .svc .goal{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
-.svc.big .goal{border-color:#0d0d0c33}
+.svc.big .goal{border-color:#f3f1ea33}
 .svc .go{align-self:flex-start;font-weight:700;border-bottom:2px solid currentColor}
 .svc.hl{outline:3px solid var(--violet);outline-offset:4px}
 @media(max-width:900px){.svc,.svc.big{grid-column:span 12}}
@@ -108,7 +127,7 @@ h2{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.04em;fo
 /* CASES */
 .cases{margin-top:46px;display:grid;gap:20px}
 .case{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.case:nth-child(even){direction:rtl}.case:nth-child(even)>*{direction:ltr}
+
 .case:hover{transform:scale(1.012)}
 .case .img{position:relative;overflow:hidden;min-height:300px;background:#ddd}
 .case .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
@@ -147,11 +166,58 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:10px;color:var(--mute);max-width:68ch}
 
 /* CTA */
-.cta{background:var(--violet);color:#fff;border-radius:34px;padding:clamp(34px,7vw,90px);text-align:center;position:relative;overflow:hidden}
+.cta{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--violet);border-radius:34px;padding:clamp(34px,7vw,90px);text-align:center;position:relative;overflow:hidden}
 .cta h2{margin:0 auto;color:#fff;max-width:14ch}
-.cta p{margin:18px auto 30px;max-width:48ch;color:#e5deff}
+.cta p{margin:18px auto 30px;max-width:48ch;color:#cfc8f5}
 .cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.9rem}
+
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+b[data-count]{font-variant-numeric:tabular-nums}
+.vf{position:relative;display:block;width:100%;border:0;padding:0;background:#0d0d0c;border-radius:var(--r);overflow:hidden;cursor:pointer;aspect-ratio:4/5;text-align:left;font-family:inherit;color:var(--paper)}
+.vf img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);opacity:.92}
+.vf:hover img{transform:scale(1.06)}
+.vf::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d0d0cdd,transparent 55%)}
+.vf .pb{position:absolute;z-index:2;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:1.6rem;padding-left:5px;box-shadow:0 0 0 0 #c8ff2e88;animation:ring 2.4s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 24px #c8ff2e00}}
+.vf .cap{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-weight:700}
+.vf .cap small{font-family:'DM Mono';font-size:.7rem;text-transform:uppercase;opacity:.85;display:block;font-weight:500}
+.hero-reel{position:relative;transform:rotate(2deg);transition:transform .5s}
+.hero-reel:hover{transform:rotate(0)}
+.hero-reel .vf{box-shadow:0 40px 80px -30px #0d0d0c88;border:2px solid var(--ink)}
+.sticker{position:absolute;z-index:3;top:-16px;left:-16px;background:var(--lime);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:800;font-size:.85rem;border:2px solid var(--ink);transform:rotate(-6deg)}
+.case .img .vf{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;height:100%}
+.case .img .vf .pb{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:1.2rem}
+.v-modal{position:fixed;inset:0;z-index:200;background:#0d0d0cee;backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}
+.v-modal.open{display:grid}
+.v-box{width:min(980px,100%);background:#141412;border-radius:22px;padding:14px;border:1px solid #ffffff22}
+.v-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.v-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--paper);flex-wrap:wrap}
+.v-bar .btn{padding:10px 18px;font-size:.9rem}
+.v-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#aaa;font-size:.9rem;text-align:center;padding:20px;z-index:0}
+.recruiter-only{display:none}
+body[data-aud=reclutador] .recruiter-only{display:block}
+body[data-aud=reclutador] a.recruiter-only{display:inline-flex}
+body[data-aud=reclutador] nav .links a.recruiter-only{display:inline}
+body[data-aud=reclutador] .client-only{display:none!important}
+.roles{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.roles{grid-template-columns:1fr}}
+.role{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.role h3{font-size:1.35rem;letter-spacing:-.02em}.role .mono{color:var(--violet)}
+.role p{color:var(--mute);margin-top:8px;font-size:.96rem}
+.role b{color:var(--ink)}
+.res-note{margin-top:14px;font-size:.85rem;opacity:.75}
+@keyframes hlp{50%{outline-color:var(--lime)}}
+.svc.hl{animation:hlp 1s 3}
+@media(min-width:821px){.case:nth-child(even) .img{order:2}}
+.case:nth-child(even){direction:ltr}
+.marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.svc{transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.svc:hover{--ty:-8px;transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+body{padding-bottom:0}
+@media(max-width:899px){body{padding-bottom:78px}}
+.sticky-wa{transition:transform .25s,opacity .25s}.sticky-wa.hide{transform:translateY(130%);opacity:0;pointer-events:none}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -167,20 +233,34 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
 
 <nav aria-label="Principal">
   <a class="logo" href="#top">Eduardo<span style="color:var(--violet)">.</span>M</a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#resultados">Resultados</a><a href="#casos">Casos</a><a href="#proceso">Proceso</a></div>
+  <div class="links"><a href="#servicios" class="client-only">Servicios</a><a href="#experiencia" class="recruiter-only">Experiencia</a><a href="#resultados">Resultados</a><a href="#casos">Casos</a><a href="#proceso" class="client-only">Proceso</a></div>
   <a class="btn lime" id="nav-wa" href="#" target="_blank" rel="noopener">Cotizar →</a>
+  <i class="prog" id="prog"></i>
 </nav>
 
 <header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
   <div class="aud" role="group" aria-label="Soy...">
     <button data-aud="cliente" aria-pressed="true">Soy una marca / negocio</button>
     <button data-aud="reclutador" aria-pressed="false">Soy reclutador</button>
   </div>
   <h1 id="h1">Videos con IA que <em>venden</em>, no que decoran.</h1>
   <p class="hero-sub" id="hsub">Creo el contenido, los anuncios y el sistema detrás para que tu marca venda más con menos costo por pieza. Cada entrega se mide en resultados, no en likes.</p>
+  <div class="loc client-only"><i></i>Base en Melgar, Tolima · reunión en persona o remoto</div>
   <div class="hero-cta">
     <a class="btn lime" id="hero-wa" href="#" target="_blank" rel="noopener">Hablemos por WhatsApp →</a>
     <a class="btn ghost" id="hero-sec" href="#finder">¿Qué servicio necesito?</a>
+  </div>
+  </div>
+    <div class="hero-reel rv">
+      <span class="sticker">▶ Mira el reel</span>
+      <button type="button" class="vf" data-vimeo="1186771867" data-title="Reel 2026 — Eduardo Mendoza" aria-label="Reproducir el reel">
+        <img src="../assets/motomellos.jpg" alt="" width="1344" height="756" fetchpriority="high" style="object-position:30% center">
+        <span class="pb">▶</span>
+        <span class="cap"><span><small>Showreel</small>Contenido con IA que vende</span></span>
+      </button>
+    </div>
   </div>
   <div class="hero-meta">
     <div><b data-count="500" data-pre="$" data-suf="M">$0</b><span>COP/mes en ventas sostenidas (caso Motomellos)</span></div>
@@ -188,11 +268,12 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
     <div><b data-count="2" data-suf=" países">0</b><span>Equipos en Colombia y Perú</span></div>
     <div><b data-count="4" data-suf=" verticales">0</b><span>Moda, motos, inmobiliario, IA</span></div>
   </div>
+
 </header>
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
-<section id="finder" class="wrap">
+<section id="finder" class="wrap client-only">
   <div class="finder rv">
     <span class="kick mono">Encuentra tu servicio en 3 clics</span>
     <h2>Dime qué necesitas. Te digo qué hago.</h2>
@@ -212,14 +293,14 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
   </div>
 </section>
 
-<section id="servicios" class="wrap">
+<section id="servicios" class="wrap client-only">
   <span class="kick mono">Servicios</span>
   <h2 class="rv">Cinco formas de convertir contenido en ventas.</h2>
   <p class="lead rv">Cada servicio tiene un objetivo claro. Si no sabes cuál elegir, usa el buscador de arriba o escríbeme.</p>
   <div class="svc-grid">
     <article class="svc big rv" data-s="ventas">
-      <span class="num">01 · MÁS VENDIDO</span><h3>Videos de venta con IA (ads y UGC)</h3>
-      <ul><li>Guiones basados en objeciones reales del cliente</li><li>Video sintético, avatares y voz clonada con HeyGen</li><li>Varias versiones para probar cuál vende más</li></ul>
+      <span class="num">01 · MÁS VENDIDO</span><h3>Videos para vender más en redes y anuncios</h3>
+      <ul><li>Guiones que responden las dudas por las que hoy no te compran</li><li>Partimos de fotos y clips reales de tu negocio y los potenciamos con IA</li><li>Varias versiones del mismo video para probar cuál vende más</li></ul>
       <div class="goal">Resultado: más ventas por cada peso invertido en pauta.</div>
       <a class="go" href="#" data-wa="Quiero videos de venta con IA">Cotizar este servicio</a>
     </article>
@@ -237,7 +318,7 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
     </article>
     <article class="svc rv" data-s="escala">
       <span class="num">04</span><h3>Sistema de producción con IA</h3>
-      <ul><li>Flujos con Claude y Gemini para tu equipo</li><li>Plantillas y procesos que se repiten</li><li>Capacitación y acompañamiento</li></ul>
+      <ul><li>Flujos con IA para que tu equipo produzca más rápido</li><li>Plantillas y procesos que se repiten</li><li>Capacitación y acompañamiento</li></ul>
       <div class="goal">Resultado: hasta −70% en tiempo de iteración.</div>
       <a class="go" href="#" data-wa="Quiero un sistema de producción con IA para mi equipo">Cotizar este servicio</a>
     </article>
@@ -248,6 +329,20 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
       <a class="go" href="#" data-wa="Quiero dirección creativa para mi equipo">Cotizar este servicio</a>
     </article>
   </div>
+</section>
+
+<section id="experiencia" class="wrap recruiter-only">
+  <span class="kick mono">Experiencia</span>
+  <h2 class="rv">Dónde he construido sistemas que venden.</h2>
+  <p class="lead rv">Cuatro frentes, un mismo método: producción con IA + dirección creativa + medición comercial.</p>
+  <div class="roles">
+    <div class="role rv"><span class="mono">Operaciones con IA</span><h3>Triadlab &amp; Code</h3><p>Flujos con Claude y Gemini para guiones, variantes y control de calidad. <b>−70% en tiempo de iteración creativa.</b></p></div>
+    <div class="role rv"><span class="mono">Ecommerce</span><h3>Motomellos</h3><p>Producción y renovación continua de anuncios para sostener la operación. <b>$500M COP/mes sostenidos.</b></p></div>
+    <div class="role rv"><span class="mono">Inmobiliario y hotelero</span><h3>Real Estate &amp; Luxury</h3><p>Piezas cinemáticas con IA y finishing de estudio para proyectos de alto valor.</p></div>
+    <div class="role rv"><span class="mono">Moda</span><h3>Antopijamas</h3><p>Dirección de arte y contenido editorial en video para una marca de pijamas.</p></div>
+  </div>
+  <div class="tools rv"><span>Claude</span><span>Gemini</span><span>Stable Diffusion</span><span>LoRAs</span><span>HeyGen</span><span>Voice cloning</span><span>Premiere</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>Figma</span></div>
+  <p style="margin-top:26px"><a class="btn lime" href="../assets/Eduardo-Mendoza-CV-2026.pdf" download>Descargar CV (PDF)</a></p>
 </section>
 
 <section id="resultados" class="wrap">
@@ -266,27 +361,27 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
   <span class="kick mono">Casos</span>
   <h2 class="rv">Cuatro industrias. Un mismo objetivo: vender.</h2>
   <div class="cases">
-    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/motomellos.jpg" alt="Campaña de motos Motomellos"></div>
+    <article class="case rv"><div class="img"><button type="button" class="vf" data-vimeo="1197871468" data-title="Motomellos — ecommerce" aria-label="Reproducir: Motomellos — ecommerce"><img loading="lazy" src="../assets/motomellos.jpg" alt="Campaña de motos Motomellos" width="1344" height="756"><span class="pb">▶</span><span class="cap"><span><small>Caso</small>Ver video</span></span></button></div>
       <div class="txt"><div><span class="tag">Ecommerce</span><span class="tag">Pauta</span></div><h3>Motomellos</h3>
       <dl><dt>Reto</dt><dd>Escalar ventas con creativos que se desgastan rápido.</dd><dt>Qué hice</dt><dd>Sistema de producción y renovación constante de anuncios.</dd><dt>Resultado</dt><dd><b>$500M COP/mes</b> sostenidos.</dd></dl>
-      <a class="go" style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197871468" target="_blank" rel="noopener">Ver video ↗</a></div></article>
-    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/triadlab.jpg" alt="Operaciones creativas con IA Triadlab"></div>
+      <a class="go" style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197871468" target="_blank" rel="noopener">Abrir en Vimeo ↗</a></div></article>
+    <article class="case rv"><div class="img"><button type="button" class="vf" data-vimeo="1197877137" data-title="Triadlab — operaciones con IA" aria-label="Reproducir: Triadlab — operaciones con IA"><img loading="lazy" src="../assets/triadlab.jpg" alt="Operaciones creativas con IA Triadlab" width="1344" height="756"><span class="pb">▶</span><span class="cap"><span><small>Caso</small>Ver video</span></span></button></div>
       <div class="txt"><div><span class="tag">IA</span><span class="tag">Operaciones</span></div><h3>Triadlab</h3>
       <dl><dt>Reto</dt><dd>Iterar creativos más rápido sin perder calidad.</dd><dt>Qué hice</dt><dd>Flujos con Claude y Gemini para guiones y variantes.</dd><dt>Resultado</dt><dd><b>−70%</b> en tiempo de iteración.</dd></dl>
-      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197877137" target="_blank" rel="noopener">Ver video ↗</a></div></article>
-    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/realestate.jpg" alt="Video inmobiliario de lujo"></div>
+      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197877137" target="_blank" rel="noopener">Abrir en Vimeo ↗</a></div></article>
+    <article class="case rv"><div class="img"><button type="button" class="vf" data-vimeo="1186781287" data-title="Bienes Raíces & Luxury" aria-label="Reproducir: Bienes Raíces & Luxury"><img loading="lazy" src="../assets/realestate.jpg" alt="Video inmobiliario de lujo" width="1344" height="756"><span class="pb">▶</span><span class="cap"><span><small>Caso</small>Ver video</span></span></button></div>
       <div class="txt"><div><span class="tag">Inmobiliario</span><span class="tag">Lujo</span></div><h3>Bienes Raíces &amp; Luxury</h3>
       <dl><dt>Reto</dt><dd>Hacer sentir el proyecto antes de que exista.</dd><dt>Qué hice</dt><dd>Piezas cinemáticas con IA y finishing de estudio.</dd><dt>Resultado</dt><dd>Contenido de nivel premium para captar compradores.</dd></dl>
-      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1186781287" target="_blank" rel="noopener">Ver video ↗</a></div></article>
-    <article class="case rv"><div class="img"><img loading="lazy" src="../assets/antopijamas.jpg" alt="Contenido editorial de moda Antopijamas"></div>
+      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1186781287" target="_blank" rel="noopener">Abrir en Vimeo ↗</a></div></article>
+    <article class="case rv"><div class="img"><button type="button" class="vf" data-vimeo="1197871350" data-title="Antopijamas — editorial" aria-label="Reproducir: Antopijamas — editorial"><img loading="lazy" src="../assets/antopijamas.jpg" alt="Contenido editorial de moda Antopijamas" width="1344" height="756"><span class="pb">▶</span><span class="cap"><span><small>Caso</small>Ver video</span></span></button></div>
       <div class="txt"><div><span class="tag">Moda</span><span class="tag">Editorial</span></div><h3>Antopijamas</h3>
       <dl><dt>Reto</dt><dd>Una marca de pijamas con identidad propia en redes.</dd><dt>Qué hice</dt><dd>Dirección de arte y contenido editorial en video.</dd><dt>Resultado</dt><dd>Imagen de marca consistente y reconocible.</dd></dl>
-      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197871350" target="_blank" rel="noopener">Ver video ↗</a></div></article>
+      <a style="font-weight:700;border-bottom:2px solid;align-self:flex-start" href="https://vimeo.com/1197871350" target="_blank" rel="noopener">Abrir en Vimeo ↗</a></div></article>
   </div>
   <p style="margin-top:20px"><a class="btn ghost" href="https://vimeo.com/user224408964" target="_blank" rel="noopener">Ver todo el portafolio en Vimeo ↗</a></p>
 </section>
 
-<section id="proceso" class="wrap">
+<section id="proceso" class="wrap client-only">
   <span class="kick mono">Proceso</span>
   <h2 class="rv">Simple, claro y sin sorpresas.</h2>
   <div class="steps">
@@ -301,20 +396,20 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
   <div class="about">
     <div class="rv"><span class="kick mono">Quién está detrás</span><h2>Estratega y creativo en el mismo cerebro.</h2>
     <p class="lead">Soy Eduardo Mendoza. Combino psicología de venta, producción con IA y dirección creativa para entregar contenido que se paga solo.</p>
-    <div class="tools"><span>Claude</span><span>Gemini</span><span>Stable Diffusion</span><span>LoRAs</span><span>HeyGen</span><span>Premiere</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span><span>Figma</span></div></div>
+    <div class="tools"><span>Producción híbrida: material real + IA</span><span>Edición profesional</span><span>Guion de venta</span><span>Medición</span></div></div>
     <div class="badge-card rv"><b>Eduardo Mendoza</b>
       <div class="row"><span>Rol</span><span>Creative Ops &amp; AI Growth Lead</span></div>
       <div class="row"><span>Equipos</span><span>Colombia y Perú</span></div>
       <div class="row"><span>Base</span><span>Melgar, Colombia</span></div>
       <div class="row"><span>Trabajo</span><span>Remoto o presencial</span></div>
-      <a class="btn lime" href="../assets/Eduardo-Mendoza-CV-2026.pdf" download>Descargar CV (PDF)</a></div>
+      <a class="btn lime recruiter-only" href="../assets/Eduardo-Mendoza-CV-2026.pdf" download>Descargar CV (PDF)</a><a class="btn lime client-only" id="about-wa" href="#" target="_blank" rel="noopener">Hablemos →</a></div>
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap client-only">
   <span class="kick mono">Preguntas frecuentes</span>
   <h2 class="rv" style="margin-bottom:30px">Antes de escribirme.</h2>
-  <details><summary>¿Cuánto cuesta?</summary><p>Depende del servicio y del volumen. Te envío una cotización clara después de una charla corta por WhatsApp.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántas piezas necesitas y de si es un proyecto único o mensual. En la primera conversación por WhatsApp te doy un rango claro y un primer paso pequeño para probar antes de comprometerte.</p></details>
   <details><summary>¿Los videos hechos con IA se ven artificiales?</summary><p>No cuando hay dirección creativa y finishing de estudio. Uso IA para velocidad y edición profesional para la calidad.</p></details>
   <details><summary>¿Trabajas con negocios locales?</summary><p>Sí. Estoy en Melgar y puedo reunirme en persona; también trabajo remoto con marcas de todo el país.</p></details>
   <details><summary>¿Puedes liderar o capacitar a mi equipo?</summary><p>Sí. He dirigido equipos creativos en Colombia y Perú y diseño flujos con IA para que tu equipo produzca más.</p></details>
@@ -326,23 +421,32 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
     <p id="cta-p">Cuéntame tu negocio y tu meta. Te respondo con una propuesta clara.</p>
     <div class="row"><a class="btn lime" id="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="mailto:eduardoj-7@hotmail.com">eduardoj-7@hotmail.com</a></div>
   </div>
-  <footer><span>© 2026 Eduardo Mendoza · Melgar, Colombia</span><a href="../">Ver versión A (cinemática) →</a></footer>
+  <footer><span>© 2026 Eduardo Mendoza · Melgar, Colombia</span><a href="../" style="opacity:.6">Versión A →</a></footer>
 </section>
 
-<div class="sticky-wa"><a class="btn lime" id="sticky" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="sticky-wa hide" id="stickyw"><a class="btn lime" id="sticky" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<div class="v-modal" id="vm" role="dialog" aria-modal="true" aria-labelledby="vm-t">
+  <div class="v-box"><div class="v-frame" id="vf"><div class="v-fallback">Cargando video…<br>Si no aparece, usa “Abrir en Vimeo”.</div></div>
+    <div class="v-bar"><strong id="vm-t"></strong><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn lime" id="vm-cta" href="#" target="_blank" rel="noopener">Quiero algo así →</a><a class="btn ghost" id="vm-v" href="#" target="_blank" rel="noopener" style="color:#fff;border-color:#fff6">Abrir en Vimeo ↗</a><button type="button" class="btn ghost" id="vm-x" style="color:#fff;border-color:#fff6">Cerrar ✕</button></div></div></div>
+</div>
 
 <script>
 (function(){
   const WA='573148641874';
-  const wa=(t)=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  const P=new URLSearchParams(location.search);
+  const utm=['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>P.get(k)?k.slice(4)+':'+P.get(k):null).filter(Boolean).join(' | ');
+  const wa=(t)=>`https://wa.me/${WA}?text=${encodeURIComponent(t+(utm?` [${utm}]`:''))}`;
+  const track=(ev,o={})=>{try{(window.dataLayer=window.dataLayer||[]).push({event:ev,...o});window.gtag&&gtag('event',ev,o)}catch(e){}};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)track('whatsapp_click',{id:a.id||a.dataset.wa||a.textContent.trim().slice(0,30)})});
   let msg='Hola Eduardo, vi tu portafolio y quiero cotizar contenido con IA.';
-  const setLinks=()=>{['nav-wa','hero-wa','cta-wa','sticky'].forEach(id=>document.getElementById(id).href=wa(msg));};
+  const setLinks=()=>{['nav-wa','hero-wa','cta-wa','sticky','about-wa'].forEach(id=>document.getElementById(id).href=wa(msg));};
   setLinks();
   document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('Hola Eduardo, '+a.dataset.wa+'.');a.target='_blank';a.rel='noopener'});
 
   // marquee
   const words=['VIDEO DE VENTA','UGC CON IA','REELS','INMOBILIARIO','ADS QUE CONVIERTEN','CREATIVE OPS','AVATARES','VOZ CLONADA'];
-  const mq=document.getElementById('mq');const row=words.map(w=>`<span>${w}</span><span>✺</span>`).join('');mq.innerHTML=row+row;
+  const mq=document.getElementById('mq');const row=words.map(w=>`<span>${w}</span><span>✺</span>`).join('');mq.innerHTML=row+row+row+row;
 
   // audience switch
   const copy={
@@ -356,11 +460,14 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
     document.getElementById('cta-h').textContent=c.ctah;document.getElementById('cta-p').textContent=c.ctap;
     msg=c.msg;setLinks();
     document.querySelectorAll('.aud button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aud===k));
+    document.body.dataset.aud=k;document.getElementById('nav-wa').textContent=k==='reclutador'?'Hablemos →':'Cotizar →';track('audience',{k});
     try{localStorage.setItem('aud',k)}catch(e){}
   };
   document.querySelectorAll('.aud button').forEach(b=>b.onclick=()=>apply(b.dataset.aud));
   const q=new URLSearchParams(location.search).get('para');
-  if(q==='reclutador'||q==='cliente')apply(q);
+  let saved=null;try{saved=localStorage.getItem('aud')}catch(e){}
+  document.body.dataset.aud='cliente';
+  if(q==='reclutador'||q==='cliente')apply(q);else if(saved==='reclutador')apply('reclutador');
 
   // finder
   const sel={};
@@ -377,28 +484,57 @@ footer{padding:40px 0 60px;color:var(--mute);display:flex;justify-content:space-
     g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel[g.dataset.q]=b.dataset.v;render();
   }));
   function render(){
-    if(!(sel.goal&&sel.have&&sel.when))return;
+    const n=[sel.goal,sel.have,sel.when].filter(Boolean).length;
+    if(n<3){document.getElementById('result').innerHTML=`<h3>Paso ${n} de 3</h3><p>Elige ${3-n} opción(es) más y te digo qué servicio te conviene.</p>`;return;}
+    track('finder_done',{goal:sel.goal,have:sel.have,when:sel.when});
     let key=sel.goal;if(sel.have==='equipo'&&key!=='inmueble')key='escala';
     const r=recs[key];
     const m=`Hola Eduardo, me interesa: ${r.t}. Estoy ${haveTxt[sel.have]} y lo necesito ${whenTxt[sel.when]}.`;
     document.getElementById('result').innerHTML=`<h3>${r.t}</h3><p>${r.d} Lo necesitas ${whenTxt[sel.when]} y estás ${haveTxt[sel.have]}: es el mejor punto de partida.</p><a class="btn lime" target="_blank" rel="noopener" href="${wa(m)}">Pedir cotización de esto →</a>`;
     document.querySelectorAll('.svc').forEach(s=>s.classList.toggle('hl',s.dataset.s===r.s));
+    const t=document.querySelector('.svc.hl');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),900);
   }
 
   // reveal + counters
   const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   const cnt=(el)=>{const n=+el.dataset.count,p=el.dataset.pre||'',s=el.dataset.suf||'',t0=performance.now();
-    const f=(t)=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-  const io2=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io2.unobserve(e.target)}}),{threshold:.4});
+    const f=(t)=>{const k=Math.min(1,(t-t0)/600),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io2=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io2.unobserve(e.target)}}),{threshold:.01});
   document.querySelectorAll('[data-count]').forEach(el=>io2.observe(el));
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-count]').forEach(el=>el.textContent=(el.dataset.pre||'')+el.dataset.count+(el.dataset.suf||''));
 
-  // tilt on service cards (desktop)
+  // tilt (CSS vars)
   if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.svc').forEach(c=>{
-    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-8px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`});
-    c.addEventListener('mouseleave',()=>c.style.transform='');
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*5)+'deg');c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*6)+'deg')});
+    c.addEventListener('mouseleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')});
   });
+
+  // video modal (poster-first, iframe only on click)
+  const vm=document.getElementById('vm'),vf=document.getElementById('vf'),vt=document.getElementById('vm-t'),vcta=document.getElementById('vm-cta'),vv=document.getElementById('vm-v');
+  let lastFocus=null;
+  const closeV=()=>{vm.classList.remove('open');vf.querySelectorAll('iframe').forEach(f=>f.remove());document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+  document.querySelectorAll('[data-vimeo]').forEach(b=>b.addEventListener('click',()=>{
+    lastFocus=b;const id=b.dataset.vimeo,t=b.dataset.title;vt.textContent=t;
+    vcta.href=wa('Hola Eduardo, vi el video "'+t+'" y quiero algo parecido.');vv.href='https://vimeo.com/'+id;
+    const f=document.createElement('iframe');f.src=`https://player.vimeo.com/video/${id}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=t;vf.appendChild(f);
+    vm.classList.add('open');document.body.style.overflow='hidden';document.getElementById('vm-x').focus();track('video_open',{id,t});
+  }));
+  document.getElementById('vm-x').onclick=closeV;
+  vm.addEventListener('click',e=>{if(e.target===vm)closeV()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('open'))closeV()});
+
+  // sticky WA visibility + nav progress + scroll spy
+  const stk=document.getElementById('stickyw'),hero=document.querySelector('.hero'),ctaEl=document.querySelector('.cta');
+  const vis={hero:true,cta:false};
+  const upd=()=>stk.classList.toggle('hide',vis.hero||vis.cta);
+  new IntersectionObserver(es=>{vis.hero=es[0].isIntersecting;upd()},{threshold:.25}).observe(hero);
+  new IntersectionObserver(es=>{vis.cta=es[0].isIntersecting;upd()},{threshold:.2}).observe(ctaEl);
+  const prog=document.getElementById('prog');
+  const links=[...document.querySelectorAll('nav .links a')];
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&spy.observe(t)});
 })();
 </script>
 </body>
