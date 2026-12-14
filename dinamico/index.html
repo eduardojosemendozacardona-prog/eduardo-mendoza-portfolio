@@ -58,11 +58,12 @@ nav .btn{padding:9px 17px;font-size:.86rem}
 
 /* HERO */
 .hero{padding:118px 0 54px;scroll-margin-top:96px}
-.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:42px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,410px);gap:42px;align-items:center}
+.hero-grid>*{min-width:0}
 .aud{display:inline-flex;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;margin-bottom:22px;max-width:100%}
 .aud button{border:0;background:none;color:var(--mute);padding:9px 16px;border-radius:999px;font:600 .84rem 'Plus Jakarta Sans';cursor:pointer;transition:.2s;white-space:nowrap}
 .aud button[aria-pressed=true]{background:var(--lime);color:#09090b}
-h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5.8vw,5.2rem);line-height:.96;font-weight:800;letter-spacing:-.04em}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.15rem,4.7vw,4.35rem);line-height:1.0;font-weight:800;letter-spacing:-.035em;overflow-wrap:break-word}
 h1 em{font-style:normal;color:var(--lime)}
 .hero-sub{margin-top:20px;color:#ccc9c0;font-size:clamp(1rem,1.35vw,1.18rem);max-width:54ch}
 .loc{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:.88rem;color:var(--ink);font-weight:600}
@@ -246,7 +247,7 @@ body[data-aud=reclutador] .client-only{display:none!important}
         <button type="button" data-aud="cliente" aria-pressed="true">Soy una marca / negocio</button>
         <button type="button" data-aud="reclutador" aria-pressed="false">Soy reclutador</button>
       </div>
-      <h1 id="h1">Videos que <em>venden</em>.<br>Sin intermediarios.</h1>
+      <h1 id="h1">Videos que <em>venden</em>.<br>Trato directo.</h1>
       <p class="hero-sub" id="hsub">Soy Eduardo Mendoza. Analizo tu negocio, armo la estrategia, dirijo o grabo (en Melgar y alrededores, o te guío en remoto), edito y te entrego todo listo para publicar. La IA acelera el proceso; yo respondo por el resultado.</p>
       <div class="loc client-only"><span class="dot" aria-hidden="true"></span>Base en Melgar, Tolima · reunión en persona o remoto</div>
       <div class="hero-cta">
@@ -555,7 +556,7 @@ body[data-aud=reclutador] .client-only{display:none!important}
   // Audience switch (zero leaks)
   const copy={
     cliente:{
-      h1:'Videos que <em>venden</em>.<br>Sin intermediarios.',
+      h1:'Videos que <em>venden</em>.<br>Trato directo.',
       sub:'Soy Eduardo Mendoza. Analizo tu negocio, armo la estrategia, dirijo o grabo (en Melgar y alrededores, o te guío en remoto), edito y te entrego todo listo para publicar. La IA acelera el proceso; yo respondo por el resultado.',
       cta:'Escríbeme por WhatsApp →',sec:'Armar mi paquete',secHref:'#configurador',nav:'Cotizar →',
       reelLead:'Explora los 5 videos verticales reales. Selecciona una tarjeta para ver el contexto o reprodúcelo aquí mismo.',
